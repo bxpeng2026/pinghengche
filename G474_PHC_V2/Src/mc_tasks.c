@@ -608,7 +608,7 @@ void startMediumFrequencyTask(void const * argument)
   /* Infinite loop */
   for(;;)
   {
-    /* Delay of 500us */
+    /* MC scheduler is triggered by TIM7; keep this task for communication polling. */
     vTaskDelay(1);
 
     /* Buffer is ready by the HW layer to be processed */
@@ -623,7 +623,6 @@ void startMediumFrequencyTask(void const * argument)
       /* Nothing to do */
     }
 
-    MC_RunMotorControlTasks();
   }
   /* USER CODE END MF task 1 */
 }
@@ -635,9 +634,8 @@ void StartSafetyTask(void const * argument)
   /* Infinite loop */
   for(;;)
   {
-    /* Delay of 500us */
+    /* Safety task is triggered by TIM7. */
     vTaskDelay(1);
-    TSK_SafetyTask();
   }
   /* USER CODE END SF task 1 */
 }

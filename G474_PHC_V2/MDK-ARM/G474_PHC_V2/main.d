@@ -106,3 +106,5 @@ g474_phc_v2\main.o: ../Inc/i2c.h
 g474_phc_v2\main.o: ../Inc/tim.h
 g474_phc_v2\main.o: ../Inc/usart.h
 g474_phc_v2\main.o: ../Inc/gpio.h
+g474_phc_v2\main.o: ../Inc/mc_tasks.h
+g474_phc_v2\main.o: ../Inc/mc_parameters.h

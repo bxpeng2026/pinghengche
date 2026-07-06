@@ -54,11 +54,6 @@ __weak void MX_MotorControl_Init(void)
   mc_lock_pins();
 }
 
-void vPortSetupTimerInterrupt( void )
-{
-  /* Reconfigure the SysTick interrupt to fire every 500 us. */
-  (void)HAL_SYSTICK_Config(HAL_RCC_GetHCLKFreq()/SYS_TICK_FREQUENCY);
-}
 /**
   * @}
   */

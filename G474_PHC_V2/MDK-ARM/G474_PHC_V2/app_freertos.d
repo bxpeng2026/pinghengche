@@ -99,3 +99,6 @@ g474_phc_v2\app_freertos.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/t
 g474_phc_v2\app_freertos.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/queue.h
 g474_phc_v2\app_freertos.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/semphr.h
 g474_phc_v2\app_freertos.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/event_groups.h
+g474_phc_v2\app_freertos.o: ../Inc/i2c.h
+g474_phc_v2\app_freertos.o: ../Inc/usart.h
+g474_phc_v2\app_freertos.o: C:\Software\Keil_v5\ARM\ARMCC\Bin\..\include\string.h

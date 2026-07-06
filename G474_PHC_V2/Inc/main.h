@@ -55,6 +55,12 @@ extern "C" {
 void Error_Handler(void);
 
 /* USER CODE BEGIN EFP */
+extern char BT_UART1_RxString[];
+extern volatile uint8_t BT_UART1_RxStringReady;
+extern volatile uint16_t BT_UART1_RxStringLength;
+extern volatile uint32_t BT_UART1_RxOverflowCount;
+
+void BT_UART1_SendString(const char *text);
 
 /* USER CODE END EFP */
 

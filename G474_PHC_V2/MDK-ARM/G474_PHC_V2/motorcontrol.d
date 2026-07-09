@@ -85,5 +85,12 @@ g474_phc_v2\motorcontrol.o: ../Inc/drive_parameters.h
 g474_phc_v2\motorcontrol.o: ../Inc/power_stage_parameters.h
 g474_phc_v2\motorcontrol.o: ../Inc/pmsm_motor_parameters.h
 g474_phc_v2\motorcontrol.o: ../Inc/mc_api.h
+g474_phc_v2\motorcontrol.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h
+g474_phc_v2\motorcontrol.o: ../Inc/FreeRTOSConfig.h
+g474_phc_v2\motorcontrol.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h
+g474_phc_v2\motorcontrol.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h
+g474_phc_v2\motorcontrol.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h
+g474_phc_v2\motorcontrol.o: ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F/portmacro.h
+g474_phc_v2\motorcontrol.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/mpu_wrappers.h
 g474_phc_v2\motorcontrol.o: ../Inc/mc_tasks.h
 g474_phc_v2\motorcontrol.o: ../Inc/mc_parameters.h

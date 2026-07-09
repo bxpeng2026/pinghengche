@@ -1032,7 +1032,8 @@ NVIC.TimeBaseIP=TIM6
 ########################################################################################################################
 ########################################################################################################################
 FREERTOS.FootprintOK=true
-FREERTOS.IPParameters=Tasks01,FootprintOK
+FREERTOS.IPParameters=Tasks01,FootprintOK,configTICK_RATE_HZ
+FREERTOS.configTICK_RATE_HZ=1000
 FREERTOS.Tasks01=mediumFrequency,0,128,startMediumFrequencyTask,As weak,NULL,Dynamic,NULL,NULL;safety,1,128,StartSafetyTask,As external,NULL,Dynamic,NULL,NULL
 
 

@@ -443,9 +443,9 @@
         <define key="REGULATION_EXECUTION_RATE" value="1" />
         <define key="REGULATION_EXECUTION_RATE2" value="1" />
         <define key="RTOS" value="FREERTOS" />
-        <define key="RTOS_IRQ_NAME_WB2MX" value="TIM6_DAC_IRQn" />
-        <define key="RTOS_TIMER" value="TIM6" />
-        <define key="RTOS_USE_IRQ" value="FALSE" />
+        <define key="RTOS_IRQ_NAME_WB2MX" value="TIM7_DAC_IRQn" />
+        <define key="RTOS_TIMER" value="TIM7" />
+        <define key="RTOS_USE_IRQ" value="TRUE" />
         <define key="SERIAL_COM_MODE" value="COM_BIDIRECTIONAL" />
         <define key="SERIAL_COMMUNICATION" value="ENABLE" />
         <define key="SINGLEDRIVE" value="FALSE" />

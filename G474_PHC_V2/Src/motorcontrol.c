@@ -19,6 +19,7 @@
   */
 //cstat -MISRAC2012-Rule-21.1
 #include "main.h"
+#include "FreeRTOS.h"
 //cstat +MISRAC2012-Rule-21.1
 #include "mc_interface.h"
 #include "mc_tasks.h"
@@ -54,6 +55,11 @@ __weak void MX_MotorControl_Init(void)
   mc_lock_pins();
 }
 
+void vPortSetupTimerInterrupt( void )
+{
+  /* Keep the FreeRTOS scheduler tick aligned with FreeRTOSConfig.h. */
+  (void)HAL_SYSTICK_Config(HAL_RCC_GetHCLKFreq()/configTICK_RATE_HZ);
+}
 /**
   * @}
   */

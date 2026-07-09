@@ -368,7 +368,7 @@ __weak void TSK_MediumFrequencyTaskM1(void)
               }
               else
               {
-                STC_SetControlMode(pSTC[M1], MCM_SPEED_MODE);
+                STC_SetControlMode(pSTC[M1], MCM_TORQUE_MODE);
                 STC_SetSpeedSensor(pSTC[M1], &ENCODER_M1._Super);
                 FOC_InitAdditionalMethods(M1);
                 FOC_CalcCurrRef(M1);
@@ -407,7 +407,7 @@ __weak void TSK_MediumFrequencyTaskM1(void)
             {
               R3_2_SwitchOffPWM( pwmcHandle[M1] );
               STC_Clear(pSTC[M1]);
-              STC_SetControlMode(pSTC[M1], MCM_SPEED_MODE);
+              STC_SetControlMode(pSTC[M1], MCM_TORQUE_MODE);
               STC_SetSpeedSensor(pSTC[M1], &ENCODER_M1._Super);
               FOC_Clear(M1);
               R3_2_TurnOnLowSides(pwmcHandle[M1],M1_CHARGE_BOOT_CAP_DUTY_CYCLES);
@@ -743,7 +743,7 @@ __weak void TSK_MediumFrequencyTaskM2(void)
               }
               else
               {
-                STC_SetControlMode(pSTC[M2], MCM_SPEED_MODE);
+                STC_SetControlMode(pSTC[M2], MCM_TORQUE_MODE);
                 STC_SetSpeedSensor(pSTC[M2], &ENCODER_M2._Super);
                 FOC_InitAdditionalMethods(M2);
                 FOC_CalcCurrRef(M2);
@@ -784,7 +784,7 @@ __weak void TSK_MediumFrequencyTaskM2(void)
             {
               R3_2_SwitchOffPWM( pwmcHandle[M2] );
               STC_Clear(pSTC[M2]);
-              STC_SetControlMode(pSTC[M2], MCM_SPEED_MODE);
+              STC_SetControlMode(pSTC[M2], MCM_TORQUE_MODE);
               STC_SetSpeedSensor(pSTC[M2], &ENCODER_M2._Super);
               FOC_Clear(M2);
               TSK_SetStopPermanencyTimeM2(STOPPERMANENCY_TICKS);

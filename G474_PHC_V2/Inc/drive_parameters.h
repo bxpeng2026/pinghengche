@@ -93,7 +93,7 @@
 #define IQMAX_A                             2
 
 /* Default settings */
-#define DEFAULT_CONTROL_MODE                MCM_SPEED_MODE
+#define DEFAULT_CONTROL_MODE                MCM_TORQUE_MODE
 #define DEFAULT_TARGET_SPEED_RPM            500
 #define DEFAULT_TARGET_SPEED_UNIT           (DEFAULT_TARGET_SPEED_RPM*SPEED_UNIT/U_RPM)
 #define DEFAULT_TORQUE_COMPONENT_A          0
@@ -207,7 +207,7 @@
 #define IQMAX2_A                            2
 
 /* Default settings */
-#define DEFAULT_CONTROL_MODE2               MCM_SPEED_MODE
+#define DEFAULT_CONTROL_MODE2               MCM_TORQUE_MODE
 #define DEFAULT_TARGET_SPEED_RPM2           500
 #define DEFAULT_TARGET_SPEED_UNIT2          (DEFAULT_TARGET_SPEED_RPM2*SPEED_UNIT/U_RPM)
 #define DEFAULT_TORQUE_COMPONENT2_A         0

@@ -1,8 +1,8 @@
 Dependencies for Project 'G474_PHC_V2', Target 'G474_PHC_V2': (DO NOT MODIFY !)
 CompilerVersion: 5060960::V5.06 update 7 (build 960)::.\ARMCC
-F (startup_stm32g474xx.s)(0x6A4B148D)(--cpu Cortex-M4.fp.sp -g --apcs=interwork -I ../Inc-I.\RTE\_G474_PHC_V2-IC:\Software\Arm\Packs\ARM\CMSIS\6.1.0\CMSIS\Core\Include--pd "__UVISION_VERSION SETA 542" --pd "STM32G474xx SETA 1" --pd "_RTE_ SETA 1"--list startup_stm32g474xx.lst --xref -o g474_phc_v2\startup_stm32g474xx.o --depend g474_phc_v2\startup_stm32g474xx.d)
-F (../Src/main.c)(0x6A4B9128)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/G4xx/Inc -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../Drivers/CMSIS/DSP/Include-I.\RTE\_G474_PHC_V2-IC:\Software\Arm\Packs\ARM\CMSIS\6.1.0\CMSIS\Core\Include-D__UVISION_VERSION="542" -DSTM32G474xx -D_RTE_ -DARM_MATH_CM4 -DUSE_HAL_DRIVER -DSTM32G474xx-o g474_phc_v2\main.o --omf_browse g474_phc_v2\main.crf --depend g474_phc_v2\main.d)
-I (../Inc/main.h)(0x6A4B8B4E)
+F (startup_stm32g474xx.s)(0x6A4CDAE0)(--cpu Cortex-M4.fp.sp -g --apcs=interwork -I ../Inc-I.\RTE\_G474_PHC_V2-IC:\Software\Arm\Packs\ARM\CMSIS\6.1.0\CMSIS\Core\Include--pd "__UVISION_VERSION SETA 542" --pd "STM32G474xx SETA 1" --pd "_RTE_ SETA 1"--list startup_stm32g474xx.lst --xref -o g474_phc_v2\startup_stm32g474xx.o --depend g474_phc_v2\startup_stm32g474xx.d)
+F (../Src/main.c)(0x6A4F8837)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/G4xx/Inc -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../Drivers/CMSIS/DSP/Include-I.\RTE\_G474_PHC_V2-IC:\Software\Arm\Packs\ARM\CMSIS\6.1.0\CMSIS\Core\Include-D__UVISION_VERSION="542" -DSTM32G474xx -D_RTE_ -DARM_MATH_CM4 -DUSE_HAL_DRIVER -DSTM32G474xx-o g474_phc_v2\main.o --omf_browse g474_phc_v2\main.crf --depend g474_phc_v2\main.d)
+I (../Inc/main.h)(0x6A4F91D2)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x69A78F0A)
 I (../Inc/stm32g4xx_hal_conf.h)(0x6A4A45E0)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x69A78F0A)
@@ -83,13 +83,13 @@ I (../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc/circle_limitation.h)(0x
 I (../Inc/parameters_conversion.h)(0x6A4A3F8C)
 I (../Inc/mc_math.h)(0x6A4A3F8C)
 I (../Inc/parameters_conversion_g4xx.h)(0x6A4A3F8C)
-I (../Inc/drive_parameters.h)(0x6A4A3F8A)
+I (../Inc/drive_parameters.h)(0x6A4CE9FC)
 I (../Inc/power_stage_parameters.h)(0x6A4A3F8C)
 I (../Inc/pmsm_motor_parameters.h)(0x6A4A3F8C)
 I (../Inc/mc_api.h)(0x6A4A3F8B)
 I (../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.h)(0x69A78EEF)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h)(0x69A78EEF)
-I (../Inc/FreeRTOSConfig.h)(0x6A4B8F3B)
+I (../Inc/FreeRTOSConfig.h)(0x6A4CDDCC)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h)(0x69A78EEF)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h)(0x69A78EEF)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h)(0x69A78EEF)
@@ -112,7 +112,7 @@ I (../Inc/mc_tasks.h)(0x6A4A3F8A)
 I (../Inc/mc_parameters.h)(0x6A4A3F8D)
 F (../Src/gpio.c)(0x6A4A45D7)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/G4xx/Inc -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../Drivers/CMSIS/DSP/Include-I.\RTE\_G474_PHC_V2-IC:\Software\Arm\Packs\ARM\CMSIS\6.1.0\CMSIS\Core\Include-D__UVISION_VERSION="542" -DSTM32G474xx -D_RTE_ -DARM_MATH_CM4 -DUSE_HAL_DRIVER -DSTM32G474xx-o g474_phc_v2\gpio.o --omf_browse g474_phc_v2\gpio.crf --depend g474_phc_v2\gpio.d)
 I (../Inc/gpio.h)(0x6A4A45D8)
-I (../Inc/main.h)(0x6A4B8B4E)
+I (../Inc/main.h)(0x6A4F91D2)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x69A78F0A)
 I (../Inc/stm32g4xx_hal_conf.h)(0x6A4A45E0)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x69A78F0A)
@@ -193,15 +193,15 @@ I (../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc/circle_limitation.h)(0x
 I (../Inc/parameters_conversion.h)(0x6A4A3F8C)
 I (../Inc/mc_math.h)(0x6A4A3F8C)
 I (../Inc/parameters_conversion_g4xx.h)(0x6A4A3F8C)
-I (../Inc/drive_parameters.h)(0x6A4A3F8A)
+I (../Inc/drive_parameters.h)(0x6A4CE9FC)
 I (../Inc/power_stage_parameters.h)(0x6A4A3F8C)
 I (../Inc/pmsm_motor_parameters.h)(0x6A4A3F8C)
 I (../Inc/mc_api.h)(0x6A4A3F8B)
-F (../Src/app_freertos.c)(0x6A4B91DD)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/G4xx/Inc -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../Drivers/CMSIS/DSP/Include-I.\RTE\_G474_PHC_V2-IC:\Software\Arm\Packs\ARM\CMSIS\6.1.0\CMSIS\Core\Include-D__UVISION_VERSION="542" -DSTM32G474xx -D_RTE_ -DARM_MATH_CM4 -DUSE_HAL_DRIVER -DSTM32G474xx-o g474_phc_v2\app_freertos.o --omf_browse g474_phc_v2\app_freertos.crf --depend g474_phc_v2\app_freertos.d)
+F (../Src/app_freertos.c)(0x6A4F9E51)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/G4xx/Inc -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../Drivers/CMSIS/DSP/Include-I.\RTE\_G474_PHC_V2-IC:\Software\Arm\Packs\ARM\CMSIS\6.1.0\CMSIS\Core\Include-D__UVISION_VERSION="542" -DSTM32G474xx -D_RTE_ -DARM_MATH_CM4 -DUSE_HAL_DRIVER -DSTM32G474xx-o g474_phc_v2\app_freertos.o --omf_browse g474_phc_v2\app_freertos.crf --depend g474_phc_v2\app_freertos.d)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h)(0x69A78EEF)
 I (C:\Software\Keil_v5\ARM\ARMCC\include\stddef.h)(0x5E8E3CC2)
 I (C:\Software\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5E8E3CC2)
-I (../Inc/FreeRTOSConfig.h)(0x6A4B8F3B)
+I (../Inc/FreeRTOSConfig.h)(0x6A4CDDCC)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h)(0x69A78EEF)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h)(0x69A78EEF)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h)(0x69A78EEF)
@@ -209,7 +209,7 @@ I (../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F/portmacro.h
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/mpu_wrappers.h)(0x69A78EEF)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/task.h)(0x69A78EEF)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/list.h)(0x69A78EEF)
-I (../Inc/main.h)(0x6A4B8B4E)
+I (../Inc/main.h)(0x6A4F91D2)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x69A78F0A)
 I (../Inc/stm32g4xx_hal_conf.h)(0x6A4A45E0)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x69A78F0A)
@@ -288,7 +288,7 @@ I (../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc/circle_limitation.h)(0x
 I (../Inc/parameters_conversion.h)(0x6A4A3F8C)
 I (../Inc/mc_math.h)(0x6A4A3F8C)
 I (../Inc/parameters_conversion_g4xx.h)(0x6A4A3F8C)
-I (../Inc/drive_parameters.h)(0x6A4A3F8A)
+I (../Inc/drive_parameters.h)(0x6A4CE9FC)
 I (../Inc/power_stage_parameters.h)(0x6A4A3F8C)
 I (../Inc/pmsm_motor_parameters.h)(0x6A4A3F8C)
 I (../Inc/mc_api.h)(0x6A4A3F8B)
@@ -299,10 +299,12 @@ I (../Middlewares/Third_Party/FreeRTOS/Source/include/semphr.h)(0x69A78EEF)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/event_groups.h)(0x69A78EEF)
 I (../Inc/i2c.h)(0x6A4A45DC)
 I (../Inc/usart.h)(0x6A4A45DF)
+I (C:\Software\Keil_v5\ARM\ARMCC\include\math.h)(0x5E8E3CC2)
+I (C:\Software\Keil_v5\ARM\ARMCC\include\stdio.h)(0x5E8E3CC2)
 I (C:\Software\Keil_v5\ARM\ARMCC\include\string.h)(0x5E8E3CC2)
 F (../Src/adc.c)(0x6A4A45DB)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/G4xx/Inc -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../Drivers/CMSIS/DSP/Include-I.\RTE\_G474_PHC_V2-IC:\Software\Arm\Packs\ARM\CMSIS\6.1.0\CMSIS\Core\Include-D__UVISION_VERSION="542" -DSTM32G474xx -D_RTE_ -DARM_MATH_CM4 -DUSE_HAL_DRIVER -DSTM32G474xx-o g474_phc_v2\adc.o --omf_browse g474_phc_v2\adc.crf --depend g474_phc_v2\adc.d)
 I (../Inc/adc.h)(0x6A4A45DB)
-I (../Inc/main.h)(0x6A4B8B4E)
+I (../Inc/main.h)(0x6A4F91D2)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x69A78F0A)
 I (../Inc/stm32g4xx_hal_conf.h)(0x6A4A45E0)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x69A78F0A)
@@ -383,13 +385,13 @@ I (../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc/circle_limitation.h)(0x
 I (../Inc/parameters_conversion.h)(0x6A4A3F8C)
 I (../Inc/mc_math.h)(0x6A4A3F8C)
 I (../Inc/parameters_conversion_g4xx.h)(0x6A4A3F8C)
-I (../Inc/drive_parameters.h)(0x6A4A3F8A)
+I (../Inc/drive_parameters.h)(0x6A4CE9FC)
 I (../Inc/power_stage_parameters.h)(0x6A4A3F8C)
 I (../Inc/pmsm_motor_parameters.h)(0x6A4A3F8C)
 I (../Inc/mc_api.h)(0x6A4A3F8B)
 F (../Src/cordic.c)(0x6A4A45DB)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/G4xx/Inc -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../Drivers/CMSIS/DSP/Include-I.\RTE\_G474_PHC_V2-IC:\Software\Arm\Packs\ARM\CMSIS\6.1.0\CMSIS\Core\Include-D__UVISION_VERSION="542" -DSTM32G474xx -D_RTE_ -DARM_MATH_CM4 -DUSE_HAL_DRIVER -DSTM32G474xx-o g474_phc_v2\cordic.o --omf_browse g474_phc_v2\cordic.crf --depend g474_phc_v2\cordic.d)
 I (../Inc/cordic.h)(0x6A4A45DB)
-I (../Inc/main.h)(0x6A4B8B4E)
+I (../Inc/main.h)(0x6A4F91D2)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x69A78F0A)
 I (../Inc/stm32g4xx_hal_conf.h)(0x6A4A45E0)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x69A78F0A)
@@ -470,13 +472,13 @@ I (../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc/circle_limitation.h)(0x
 I (../Inc/parameters_conversion.h)(0x6A4A3F8C)
 I (../Inc/mc_math.h)(0x6A4A3F8C)
 I (../Inc/parameters_conversion_g4xx.h)(0x6A4A3F8C)
-I (../Inc/drive_parameters.h)(0x6A4A3F8A)
+I (../Inc/drive_parameters.h)(0x6A4CE9FC)
 I (../Inc/power_stage_parameters.h)(0x6A4A3F8C)
 I (../Inc/pmsm_motor_parameters.h)(0x6A4A3F8C)
 I (../Inc/mc_api.h)(0x6A4A3F8B)
 F (../Src/dma.c)(0x6A4A45DB)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/G4xx/Inc -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../Drivers/CMSIS/DSP/Include-I.\RTE\_G474_PHC_V2-IC:\Software\Arm\Packs\ARM\CMSIS\6.1.0\CMSIS\Core\Include-D__UVISION_VERSION="542" -DSTM32G474xx -D_RTE_ -DARM_MATH_CM4 -DUSE_HAL_DRIVER -DSTM32G474xx-o g474_phc_v2\dma.o --omf_browse g474_phc_v2\dma.crf --depend g474_phc_v2\dma.d)
 I (../Inc/dma.h)(0x6A4A45DB)
-I (../Inc/main.h)(0x6A4B8B4E)
+I (../Inc/main.h)(0x6A4F91D2)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x69A78F0A)
 I (../Inc/stm32g4xx_hal_conf.h)(0x6A4A45E0)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x69A78F0A)
@@ -557,13 +559,13 @@ I (../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc/circle_limitation.h)(0x
 I (../Inc/parameters_conversion.h)(0x6A4A3F8C)
 I (../Inc/mc_math.h)(0x6A4A3F8C)
 I (../Inc/parameters_conversion_g4xx.h)(0x6A4A3F8C)
-I (../Inc/drive_parameters.h)(0x6A4A3F8A)
+I (../Inc/drive_parameters.h)(0x6A4CE9FC)
 I (../Inc/power_stage_parameters.h)(0x6A4A3F8C)
 I (../Inc/pmsm_motor_parameters.h)(0x6A4A3F8C)
 I (../Inc/mc_api.h)(0x6A4A3F8B)
 F (../Src/i2c.c)(0x6A4A45DC)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/G4xx/Inc -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../Drivers/CMSIS/DSP/Include-I.\RTE\_G474_PHC_V2-IC:\Software\Arm\Packs\ARM\CMSIS\6.1.0\CMSIS\Core\Include-D__UVISION_VERSION="542" -DSTM32G474xx -D_RTE_ -DARM_MATH_CM4 -DUSE_HAL_DRIVER -DSTM32G474xx-o g474_phc_v2\i2c.o --omf_browse g474_phc_v2\i2c.crf --depend g474_phc_v2\i2c.d)
 I (../Inc/i2c.h)(0x6A4A45DC)
-I (../Inc/main.h)(0x6A4B8B4E)
+I (../Inc/main.h)(0x6A4F91D2)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x69A78F0A)
 I (../Inc/stm32g4xx_hal_conf.h)(0x6A4A45E0)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x69A78F0A)
@@ -644,12 +646,12 @@ I (../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc/circle_limitation.h)(0x
 I (../Inc/parameters_conversion.h)(0x6A4A3F8C)
 I (../Inc/mc_math.h)(0x6A4A3F8C)
 I (../Inc/parameters_conversion_g4xx.h)(0x6A4A3F8C)
-I (../Inc/drive_parameters.h)(0x6A4A3F8A)
+I (../Inc/drive_parameters.h)(0x6A4CE9FC)
 I (../Inc/power_stage_parameters.h)(0x6A4A3F8C)
 I (../Inc/pmsm_motor_parameters.h)(0x6A4A3F8C)
 I (../Inc/mc_api.h)(0x6A4A3F8B)
-F (../Src/motorcontrol.c)(0x6A4B163B)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/G4xx/Inc -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../Drivers/CMSIS/DSP/Include-I.\RTE\_G474_PHC_V2-IC:\Software\Arm\Packs\ARM\CMSIS\6.1.0\CMSIS\Core\Include-D__UVISION_VERSION="542" -DSTM32G474xx -D_RTE_ -DARM_MATH_CM4 -DUSE_HAL_DRIVER -DSTM32G474xx-o g474_phc_v2\motorcontrol.o --omf_browse g474_phc_v2\motorcontrol.crf --depend g474_phc_v2\motorcontrol.d)
-I (../Inc/main.h)(0x6A4B8B4E)
+F (../Src/motorcontrol.c)(0x6A4F8728)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/G4xx/Inc -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../Drivers/CMSIS/DSP/Include-I.\RTE\_G474_PHC_V2-IC:\Software\Arm\Packs\ARM\CMSIS\6.1.0\CMSIS\Core\Include-D__UVISION_VERSION="542" -DSTM32G474xx -D_RTE_ -DARM_MATH_CM4 -DUSE_HAL_DRIVER -DSTM32G474xx-o g474_phc_v2\motorcontrol.o --omf_browse g474_phc_v2\motorcontrol.crf --depend g474_phc_v2\motorcontrol.d)
+I (../Inc/main.h)(0x6A4F91D2)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x69A78F0A)
 I (../Inc/stm32g4xx_hal_conf.h)(0x6A4A45E0)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x69A78F0A)
@@ -730,10 +732,17 @@ I (../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc/circle_limitation.h)(0x
 I (../Inc/parameters_conversion.h)(0x6A4A3F8C)
 I (../Inc/mc_math.h)(0x6A4A3F8C)
 I (../Inc/parameters_conversion_g4xx.h)(0x6A4A3F8C)
-I (../Inc/drive_parameters.h)(0x6A4A3F8A)
+I (../Inc/drive_parameters.h)(0x6A4CE9FC)
 I (../Inc/power_stage_parameters.h)(0x6A4A3F8C)
 I (../Inc/pmsm_motor_parameters.h)(0x6A4A3F8C)
 I (../Inc/mc_api.h)(0x6A4A3F8B)
+I (../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h)(0x69A78EEF)
+I (../Inc/FreeRTOSConfig.h)(0x6A4CDDCC)
+I (../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h)(0x69A78EEF)
+I (../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h)(0x69A78EEF)
+I (../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h)(0x69A78EEF)
+I (../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F/portmacro.h)(0x69A78EEF)
+I (../Middlewares/Third_Party/FreeRTOS/Source/include/mpu_wrappers.h)(0x69A78EEF)
 I (../Inc/mc_tasks.h)(0x6A4A3F8A)
 I (../Inc/mc_parameters.h)(0x6A4A3F8D)
 F (../Src/speed_torq_ctrl.c)(0x6A4A3F8A)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/G4xx/Inc -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../Drivers/CMSIS/DSP/Include-I.\RTE\_G474_PHC_V2-IC:\Software\Arm\Packs\ARM\CMSIS\6.1.0\CMSIS\Core\Include-D__UVISION_VERSION="542" -DSTM32G474xx -D_RTE_ -DARM_MATH_CM4 -DUSE_HAL_DRIVER -DSTM32G474xx-o g474_phc_v2\speed_torq_ctrl.o --omf_browse g474_phc_v2\speed_torq_ctrl.crf --depend g474_phc_v2\speed_torq_ctrl.d)
@@ -931,7 +940,7 @@ I (../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc/circle_limitation.h)(0x
 I (../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc/mcp.h)(0x6A25710A)
 I (../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc/mcptl.h)(0x6A25710A)
 F (../Src/mc_config.c)(0x6A4A3F8B)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/G4xx/Inc -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../Drivers/CMSIS/DSP/Include-I.\RTE\_G474_PHC_V2-IC:\Software\Arm\Packs\ARM\CMSIS\6.1.0\CMSIS\Core\Include-D__UVISION_VERSION="542" -DSTM32G474xx -D_RTE_ -DARM_MATH_CM4 -DUSE_HAL_DRIVER -DSTM32G474xx-o g474_phc_v2\mc_config.o --omf_browse g474_phc_v2\mc_config.crf --depend g474_phc_v2\mc_config.d)
-I (../Inc/main.h)(0x6A4B8B4E)
+I (../Inc/main.h)(0x6A4F91D2)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x69A78F0A)
 I (../Inc/stm32g4xx_hal_conf.h)(0x6A4A45E0)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x69A78F0A)
@@ -1012,13 +1021,13 @@ I (../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc/circle_limitation.h)(0x
 I (../Inc/parameters_conversion.h)(0x6A4A3F8C)
 I (../Inc/mc_math.h)(0x6A4A3F8C)
 I (../Inc/parameters_conversion_g4xx.h)(0x6A4A3F8C)
-I (../Inc/drive_parameters.h)(0x6A4A3F8A)
+I (../Inc/drive_parameters.h)(0x6A4CE9FC)
 I (../Inc/power_stage_parameters.h)(0x6A4A3F8C)
 I (../Inc/pmsm_motor_parameters.h)(0x6A4A3F8C)
 I (../Inc/mc_api.h)(0x6A4A3F8B)
 I (../Inc/mc_parameters.h)(0x6A4A3F8D)
 F (../Src/mc_config_common.c)(0x6A4A3F8B)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/G4xx/Inc -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../Drivers/CMSIS/DSP/Include-I.\RTE\_G474_PHC_V2-IC:\Software\Arm\Packs\ARM\CMSIS\6.1.0\CMSIS\Core\Include-D__UVISION_VERSION="542" -DSTM32G474xx -D_RTE_ -DARM_MATH_CM4 -DUSE_HAL_DRIVER -DSTM32G474xx-o g474_phc_v2\mc_config_common.o --omf_browse g474_phc_v2\mc_config_common.crf --depend g474_phc_v2\mc_config_common.d)
-I (../Inc/main.h)(0x6A4B8B4E)
+I (../Inc/main.h)(0x6A4F91D2)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x69A78F0A)
 I (../Inc/stm32g4xx_hal_conf.h)(0x6A4A45E0)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x69A78F0A)
@@ -1099,7 +1108,7 @@ I (../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc/circle_limitation.h)(0x
 I (../Inc/parameters_conversion.h)(0x6A4A3F8C)
 I (../Inc/mc_math.h)(0x6A4A3F8C)
 I (../Inc/parameters_conversion_g4xx.h)(0x6A4A3F8C)
-I (../Inc/drive_parameters.h)(0x6A4A3F8A)
+I (../Inc/drive_parameters.h)(0x6A4CE9FC)
 I (../Inc/power_stage_parameters.h)(0x6A4A3F8C)
 I (../Inc/pmsm_motor_parameters.h)(0x6A4A3F8C)
 I (../Inc/mc_api.h)(0x6A4A3F8B)
@@ -1162,7 +1171,7 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_cordic.h)(0x69A78F0A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_spi.h)(0x69A78F0A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_cortex.h)(0x69A78F0A)
 I (../Inc/parameters_conversion_g4xx.h)(0x6A4A3F8C)
-I (../Inc/drive_parameters.h)(0x6A4A3F8A)
+I (../Inc/drive_parameters.h)(0x6A4CE9FC)
 I (../Inc/power_stage_parameters.h)(0x6A4A3F8C)
 I (../Inc/pmsm_motor_parameters.h)(0x6A4A3F8C)
 I (../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc/usart_aspep_driver.h)(0x6A25710B)
@@ -1171,8 +1180,8 @@ I (../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc/mcptl.h)(0x6A25710A)
 I (../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc/mcp.h)(0x6A25710A)
 I (../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc/mcpa.h)(0x6A25710A)
 I (../Inc/mcp_config.h)(0x6A4A3F8B)
-F (../Src/mc_tasks.c)(0x6A4B163A)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/G4xx/Inc -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../Drivers/CMSIS/DSP/Include-I.\RTE\_G474_PHC_V2-IC:\Software\Arm\Packs\ARM\CMSIS\6.1.0\CMSIS\Core\Include-D__UVISION_VERSION="542" -DSTM32G474xx -D_RTE_ -DARM_MATH_CM4 -DUSE_HAL_DRIVER -DSTM32G474xx-o g474_phc_v2\mc_tasks.o --omf_browse g474_phc_v2\mc_tasks.crf --depend g474_phc_v2\mc_tasks.d)
-I (../Inc/main.h)(0x6A4B8B4E)
+F (../Src/mc_tasks.c)(0x6A4CDADB)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/G4xx/Inc -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../Drivers/CMSIS/DSP/Include-I.\RTE\_G474_PHC_V2-IC:\Software\Arm\Packs\ARM\CMSIS\6.1.0\CMSIS\Core\Include-D__UVISION_VERSION="542" -DSTM32G474xx -D_RTE_ -DARM_MATH_CM4 -DUSE_HAL_DRIVER -DSTM32G474xx-o g474_phc_v2\mc_tasks.o --omf_browse g474_phc_v2\mc_tasks.crf --depend g474_phc_v2\mc_tasks.d)
+I (../Inc/main.h)(0x6A4F91D2)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x69A78F0A)
 I (../Inc/stm32g4xx_hal_conf.h)(0x6A4A45E0)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x69A78F0A)
@@ -1253,13 +1262,13 @@ I (../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc/circle_limitation.h)(0x
 I (../Inc/parameters_conversion.h)(0x6A4A3F8C)
 I (../Inc/mc_math.h)(0x6A4A3F8C)
 I (../Inc/parameters_conversion_g4xx.h)(0x6A4A3F8C)
-I (../Inc/drive_parameters.h)(0x6A4A3F8A)
+I (../Inc/drive_parameters.h)(0x6A4CE9FC)
 I (../Inc/power_stage_parameters.h)(0x6A4A3F8C)
 I (../Inc/pmsm_motor_parameters.h)(0x6A4A3F8C)
 I (../Inc/mc_api.h)(0x6A4A3F8B)
 I (../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.h)(0x69A78EEF)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h)(0x69A78EEF)
-I (../Inc/FreeRTOSConfig.h)(0x6A4B8F3B)
+I (../Inc/FreeRTOSConfig.h)(0x6A4CDDCC)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h)(0x69A78EEF)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h)(0x69A78EEF)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h)(0x69A78EEF)
@@ -1281,8 +1290,8 @@ I (../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc/mcptl.h)(0x6A25710A)
 I (../Inc/aspep.h)(0x6A4A3F8D)
 I (../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc/mcpa.h)(0x6A25710A)
 I (../Inc/mc_app_hooks.h)(0x6A4A3F8E)
-F (../Src/mc_tasks_foc.c)(0x6A4A3F8B)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/G4xx/Inc -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../Drivers/CMSIS/DSP/Include-I.\RTE\_G474_PHC_V2-IC:\Software\Arm\Packs\ARM\CMSIS\6.1.0\CMSIS\Core\Include-D__UVISION_VERSION="542" -DSTM32G474xx -D_RTE_ -DARM_MATH_CM4 -DUSE_HAL_DRIVER -DSTM32G474xx-o g474_phc_v2\mc_tasks_foc.o --omf_browse g474_phc_v2\mc_tasks_foc.crf --depend g474_phc_v2\mc_tasks_foc.d)
-I (../Inc/main.h)(0x6A4B8B4E)
+F (../Src/mc_tasks_foc.c)(0x6A4CE9FD)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/G4xx/Inc -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../Drivers/CMSIS/DSP/Include-I.\RTE\_G474_PHC_V2-IC:\Software\Arm\Packs\ARM\CMSIS\6.1.0\CMSIS\Core\Include-D__UVISION_VERSION="542" -DSTM32G474xx -D_RTE_ -DARM_MATH_CM4 -DUSE_HAL_DRIVER -DSTM32G474xx-o g474_phc_v2\mc_tasks_foc.o --omf_browse g474_phc_v2\mc_tasks_foc.crf --depend g474_phc_v2\mc_tasks_foc.d)
+I (../Inc/main.h)(0x6A4F91D2)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x69A78F0A)
 I (../Inc/stm32g4xx_hal_conf.h)(0x6A4A45E0)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x69A78F0A)
@@ -1363,7 +1372,7 @@ I (../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc/circle_limitation.h)(0x
 I (../Inc/parameters_conversion.h)(0x6A4A3F8C)
 I (../Inc/mc_math.h)(0x6A4A3F8C)
 I (../Inc/parameters_conversion_g4xx.h)(0x6A4A3F8C)
-I (../Inc/drive_parameters.h)(0x6A4A3F8A)
+I (../Inc/drive_parameters.h)(0x6A4CE9FC)
 I (../Inc/power_stage_parameters.h)(0x6A4A3F8C)
 I (../Inc/pmsm_motor_parameters.h)(0x6A4A3F8C)
 I (../Inc/mc_api.h)(0x6A4A3F8B)
@@ -1648,7 +1657,7 @@ I (../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc/ramp_ext_mngr.h)(0x6A25
 I (../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc/circle_limitation.h)(0x6A25710A)
 I (../Inc/parameters_conversion.h)(0x6A4A3F8C)
 I (../Inc/parameters_conversion_g4xx.h)(0x6A4A3F8C)
-I (../Inc/drive_parameters.h)(0x6A4A3F8A)
+I (../Inc/drive_parameters.h)(0x6A4CE9FC)
 I (../Inc/power_stage_parameters.h)(0x6A4A3F8C)
 I (../Inc/pmsm_motor_parameters.h)(0x6A4A3F8C)
 I (../Inc/mc_api.h)(0x6A4A3F8B)
@@ -1734,7 +1743,7 @@ I (../Inc/mc_parameters.h)(0x6A4A3F8D)
 I (../Inc/parameters_conversion.h)(0x6A4A3F8C)
 I (../Inc/mc_math.h)(0x6A4A3F8C)
 I (../Inc/parameters_conversion_g4xx.h)(0x6A4A3F8C)
-I (../Inc/drive_parameters.h)(0x6A4A3F8A)
+I (../Inc/drive_parameters.h)(0x6A4CE9FC)
 I (../Inc/power_stage_parameters.h)(0x6A4A3F8C)
 I (../Inc/pmsm_motor_parameters.h)(0x6A4A3F8C)
 I (../Inc/motorcontrol.h)(0x6A4A3F8A)
@@ -1827,12 +1836,12 @@ I (../Inc/motorcontrol.h)(0x6A4A3F8A)
 I (../Inc/parameters_conversion.h)(0x6A4A3F8C)
 I (../Inc/mc_math.h)(0x6A4A3F8C)
 I (../Inc/parameters_conversion_g4xx.h)(0x6A4A3F8C)
-I (../Inc/drive_parameters.h)(0x6A4A3F8A)
+I (../Inc/drive_parameters.h)(0x6A4CE9FC)
 I (../Inc/power_stage_parameters.h)(0x6A4A3F8C)
 I (../Inc/pmsm_motor_parameters.h)(0x6A4A3F8C)
 I (../Inc/mc_api.h)(0x6A4A3F8B)
 F (../Src/mc_parameters.c)(0x6A4A3F8D)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/G4xx/Inc -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../Drivers/CMSIS/DSP/Include-I.\RTE\_G474_PHC_V2-IC:\Software\Arm\Packs\ARM\CMSIS\6.1.0\CMSIS\Core\Include-D__UVISION_VERSION="542" -DSTM32G474xx -D_RTE_ -DARM_MATH_CM4 -DUSE_HAL_DRIVER -DSTM32G474xx-o g474_phc_v2\mc_parameters.o --omf_browse g474_phc_v2\mc_parameters.crf --depend g474_phc_v2\mc_parameters.d)
-I (../Inc/main.h)(0x6A4B8B4E)
+I (../Inc/main.h)(0x6A4F91D2)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x69A78F0A)
 I (../Inc/stm32g4xx_hal_conf.h)(0x6A4A45E0)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x69A78F0A)
@@ -1913,7 +1922,7 @@ I (../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc/circle_limitation.h)(0x
 I (../Inc/parameters_conversion.h)(0x6A4A3F8C)
 I (../Inc/mc_math.h)(0x6A4A3F8C)
 I (../Inc/parameters_conversion_g4xx.h)(0x6A4A3F8C)
-I (../Inc/drive_parameters.h)(0x6A4A3F8A)
+I (../Inc/drive_parameters.h)(0x6A4CE9FC)
 I (../Inc/power_stage_parameters.h)(0x6A4A3F8C)
 I (../Inc/pmsm_motor_parameters.h)(0x6A4A3F8C)
 I (../Inc/mc_api.h)(0x6A4A3F8B)
@@ -2083,7 +2092,7 @@ I (../Inc/aspep.h)(0x6A4A3F8D)
 I (../Inc/parameters_conversion.h)(0x6A4A3F8C)
 I (../Inc/mc_math.h)(0x6A4A3F8C)
 I (../Inc/parameters_conversion_g4xx.h)(0x6A4A3F8C)
-I (../Inc/drive_parameters.h)(0x6A4A3F8A)
+I (../Inc/drive_parameters.h)(0x6A4CE9FC)
 I (../Inc/power_stage_parameters.h)(0x6A4A3F8C)
 I (../Inc/pmsm_motor_parameters.h)(0x6A4A3F8C)
 I (../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc/mcpa.h)(0x6A25710A)
@@ -2173,7 +2182,7 @@ I (../Inc/aspep.h)(0x6A4A3F8D)
 I (../Inc/parameters_conversion.h)(0x6A4A3F8C)
 I (../Inc/mc_math.h)(0x6A4A3F8C)
 I (../Inc/parameters_conversion_g4xx.h)(0x6A4A3F8C)
-I (../Inc/drive_parameters.h)(0x6A4A3F8A)
+I (../Inc/drive_parameters.h)(0x6A4CE9FC)
 I (../Inc/power_stage_parameters.h)(0x6A4A3F8C)
 I (../Inc/pmsm_motor_parameters.h)(0x6A4A3F8C)
 I (../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc/mcpa.h)(0x6A25710A)
@@ -2236,7 +2245,7 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_cordic.h)(0x69A78F0A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_spi.h)(0x69A78F0A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_cortex.h)(0x69A78F0A)
 I (../Inc/parameters_conversion_g4xx.h)(0x6A4A3F8C)
-I (../Inc/drive_parameters.h)(0x6A4A3F8A)
+I (../Inc/drive_parameters.h)(0x6A4CE9FC)
 I (../Inc/power_stage_parameters.h)(0x6A4A3F8C)
 I (../Inc/pmsm_motor_parameters.h)(0x6A4A3F8C)
 I (../Inc/mc_perf.h)(0x6A4A3F8D)
@@ -2300,7 +2309,7 @@ I (../Inc/parameters_conversion.h)(0x6A4A3F8C)
 I (../Inc/mc_math.h)(0x6A4A3F8C)
 I (../Inc/mc_type.h)(0x6A4A3F8A)
 I (../Inc/parameters_conversion_g4xx.h)(0x6A4A3F8C)
-I (../Inc/drive_parameters.h)(0x6A4A3F8A)
+I (../Inc/drive_parameters.h)(0x6A4CE9FC)
 I (../Inc/power_stage_parameters.h)(0x6A4A3F8C)
 I (../Inc/pmsm_motor_parameters.h)(0x6A4A3F8C)
 I (../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc/mcptl.h)(0x6A25710A)
@@ -2372,7 +2381,7 @@ I (../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/G4xx/Inc/r3_2_g4xx_pwm_curr_fdb
 I (../Inc/parameters_conversion.h)(0x6A4A3F8C)
 I (../Inc/mc_math.h)(0x6A4A3F8C)
 I (../Inc/parameters_conversion_g4xx.h)(0x6A4A3F8C)
-I (../Inc/drive_parameters.h)(0x6A4A3F8A)
+I (../Inc/drive_parameters.h)(0x6A4CE9FC)
 I (../Inc/power_stage_parameters.h)(0x6A4A3F8C)
 I (../Inc/pmsm_motor_parameters.h)(0x6A4A3F8C)
 F (../Src/aspep.c)(0x6A4A3F8D)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/G4xx/Inc -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../Drivers/CMSIS/DSP/Include-I.\RTE\_G474_PHC_V2-IC:\Software\Arm\Packs\ARM\CMSIS\6.1.0\CMSIS\Core\Include-D__UVISION_VERSION="542" -DSTM32G474xx -D_RTE_ -DARM_MATH_CM4 -DUSE_HAL_DRIVER -DSTM32G474xx-o g474_phc_v2\aspep.o --omf_browse g474_phc_v2\aspep.crf --depend g474_phc_v2\aspep.d)
@@ -2434,7 +2443,7 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_cordic.h)(0x69A78F0A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_spi.h)(0x69A78F0A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_cortex.h)(0x69A78F0A)
 I (../Inc/parameters_conversion_g4xx.h)(0x6A4A3F8C)
-I (../Inc/drive_parameters.h)(0x6A4A3F8A)
+I (../Inc/drive_parameters.h)(0x6A4CE9FC)
 I (../Inc/power_stage_parameters.h)(0x6A4A3F8C)
 I (../Inc/pmsm_motor_parameters.h)(0x6A4A3F8C)
 I (../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc/mcptl.h)(0x6A25710A)
@@ -2496,7 +2505,7 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_cortex.h)(0x69A78F0A)
 I (../Inc/mc_app_hooks.h)(0x6A4A3F8E)
 F (../Src/tim.c)(0x6A4B148B)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/G4xx/Inc -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../Drivers/CMSIS/DSP/Include-I.\RTE\_G474_PHC_V2-IC:\Software\Arm\Packs\ARM\CMSIS\6.1.0\CMSIS\Core\Include-D__UVISION_VERSION="542" -DSTM32G474xx -D_RTE_ -DARM_MATH_CM4 -DUSE_HAL_DRIVER -DSTM32G474xx-o g474_phc_v2\tim.o --omf_browse g474_phc_v2\tim.crf --depend g474_phc_v2\tim.d)
 I (../Inc/tim.h)(0x6A4A45DF)
-I (../Inc/main.h)(0x6A4B8B4E)
+I (../Inc/main.h)(0x6A4F91D2)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x69A78F0A)
 I (../Inc/stm32g4xx_hal_conf.h)(0x6A4A45E0)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x69A78F0A)
@@ -2577,13 +2586,13 @@ I (../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc/circle_limitation.h)(0x
 I (../Inc/parameters_conversion.h)(0x6A4A3F8C)
 I (../Inc/mc_math.h)(0x6A4A3F8C)
 I (../Inc/parameters_conversion_g4xx.h)(0x6A4A3F8C)
-I (../Inc/drive_parameters.h)(0x6A4A3F8A)
+I (../Inc/drive_parameters.h)(0x6A4CE9FC)
 I (../Inc/power_stage_parameters.h)(0x6A4A3F8C)
 I (../Inc/pmsm_motor_parameters.h)(0x6A4A3F8C)
 I (../Inc/mc_api.h)(0x6A4A3F8B)
 F (../Src/usart.c)(0x6A4A45DF)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/G4xx/Inc -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../Drivers/CMSIS/DSP/Include-I.\RTE\_G474_PHC_V2-IC:\Software\Arm\Packs\ARM\CMSIS\6.1.0\CMSIS\Core\Include-D__UVISION_VERSION="542" -DSTM32G474xx -D_RTE_ -DARM_MATH_CM4 -DUSE_HAL_DRIVER -DSTM32G474xx-o g474_phc_v2\usart.o --omf_browse g474_phc_v2\usart.crf --depend g474_phc_v2\usart.d)
 I (../Inc/usart.h)(0x6A4A45DF)
-I (../Inc/main.h)(0x6A4B8B4E)
+I (../Inc/main.h)(0x6A4F91D2)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x69A78F0A)
 I (../Inc/stm32g4xx_hal_conf.h)(0x6A4A45E0)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x69A78F0A)
@@ -2664,12 +2673,12 @@ I (../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc/circle_limitation.h)(0x
 I (../Inc/parameters_conversion.h)(0x6A4A3F8C)
 I (../Inc/mc_math.h)(0x6A4A3F8C)
 I (../Inc/parameters_conversion_g4xx.h)(0x6A4A3F8C)
-I (../Inc/drive_parameters.h)(0x6A4A3F8A)
+I (../Inc/drive_parameters.h)(0x6A4CE9FC)
 I (../Inc/power_stage_parameters.h)(0x6A4A3F8C)
 I (../Inc/pmsm_motor_parameters.h)(0x6A4A3F8C)
 I (../Inc/mc_api.h)(0x6A4A3F8B)
 F (../Src/stm32g4xx_it.c)(0x6A4B8552)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/G4xx/Inc -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../Drivers/CMSIS/DSP/Include-I.\RTE\_G474_PHC_V2-IC:\Software\Arm\Packs\ARM\CMSIS\6.1.0\CMSIS\Core\Include-D__UVISION_VERSION="542" -DSTM32G474xx -D_RTE_ -DARM_MATH_CM4 -DUSE_HAL_DRIVER -DSTM32G474xx-o g474_phc_v2\stm32g4xx_it.o --omf_browse g474_phc_v2\stm32g4xx_it.crf --depend g474_phc_v2\stm32g4xx_it.d)
-I (../Inc/main.h)(0x6A4B8B4E)
+I (../Inc/main.h)(0x6A4F91D2)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x69A78F0A)
 I (../Inc/stm32g4xx_hal_conf.h)(0x6A4A45E0)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x69A78F0A)
@@ -2750,13 +2759,13 @@ I (../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc/circle_limitation.h)(0x
 I (../Inc/parameters_conversion.h)(0x6A4A3F8C)
 I (../Inc/mc_math.h)(0x6A4A3F8C)
 I (../Inc/parameters_conversion_g4xx.h)(0x6A4A3F8C)
-I (../Inc/drive_parameters.h)(0x6A4A3F8A)
+I (../Inc/drive_parameters.h)(0x6A4CE9FC)
 I (../Inc/power_stage_parameters.h)(0x6A4A3F8C)
 I (../Inc/pmsm_motor_parameters.h)(0x6A4A3F8C)
 I (../Inc/mc_api.h)(0x6A4A3F8B)
 I (../Inc/stm32g4xx_it.h)(0x6A4B148B)
 F (../Src/stm32g4xx_hal_msp.c)(0x6A4A45DF)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc -I ../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/G4xx/Inc -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../Drivers/CMSIS/DSP/Include-I.\RTE\_G474_PHC_V2-IC:\Software\Arm\Packs\ARM\CMSIS\6.1.0\CMSIS\Core\Include-D__UVISION_VERSION="542" -DSTM32G474xx -D_RTE_ -DARM_MATH_CM4 -DUSE_HAL_DRIVER -DSTM32G474xx-o g474_phc_v2\stm32g4xx_hal_msp.o --omf_browse g474_phc_v2\stm32g4xx_hal_msp.crf --depend g474_phc_v2\stm32g4xx_hal_msp.d)
-I (../Inc/main.h)(0x6A4B8B4E)
+I (../Inc/main.h)(0x6A4F91D2)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x69A78F0A)
 I (../Inc/stm32g4xx_hal_conf.h)(0x6A4A45E0)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x69A78F0A)
@@ -2837,7 +2846,7 @@ I (../MCSDK_v6.4.2-Full/MotorControl/MCSDK/MCLib/Any/Inc/circle_limitation.h)(0x
 I (../Inc/parameters_conversion.h)(0x6A4A3F8C)
 I (../Inc/mc_math.h)(0x6A4A3F8C)
 I (../Inc/parameters_conversion_g4xx.h)(0x6A4A3F8C)
-I (../Inc/drive_parameters.h)(0x6A4A3F8A)
+I (../Inc/drive_parameters.h)(0x6A4CE9FC)
 I (../Inc/power_stage_parameters.h)(0x6A4A3F8C)
 I (../Inc/pmsm_motor_parameters.h)(0x6A4A3F8C)
 I (../Inc/mc_api.h)(0x6A4A3F8B)
@@ -3758,7 +3767,7 @@ F (../Middlewares/Third_Party/FreeRTOS/Source/croutine.c)(0x69A78EEF)(--c99 -c -
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h)(0x69A78EEF)
 I (C:\Software\Keil_v5\ARM\ARMCC\include\stddef.h)(0x5E8E3CC2)
 I (C:\Software\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5E8E3CC2)
-I (../Inc/FreeRTOSConfig.h)(0x6A4B8F3B)
+I (../Inc/FreeRTOSConfig.h)(0x6A4CDDCC)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h)(0x69A78EEF)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h)(0x69A78EEF)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h)(0x69A78EEF)
@@ -3772,7 +3781,7 @@ I (C:\Software\Keil_v5\ARM\ARMCC\include\stdlib.h)(0x5E8E3CC2)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h)(0x69A78EEF)
 I (C:\Software\Keil_v5\ARM\ARMCC\include\stddef.h)(0x5E8E3CC2)
 I (C:\Software\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5E8E3CC2)
-I (../Inc/FreeRTOSConfig.h)(0x6A4B8F3B)
+I (../Inc/FreeRTOSConfig.h)(0x6A4CDDCC)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h)(0x69A78EEF)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h)(0x69A78EEF)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h)(0x69A78EEF)
@@ -3787,7 +3796,7 @@ I (C:\Software\Keil_v5\ARM\ARMCC\include\stdlib.h)(0x5E8E3CC2)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h)(0x69A78EEF)
 I (C:\Software\Keil_v5\ARM\ARMCC\include\stddef.h)(0x5E8E3CC2)
 I (C:\Software\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5E8E3CC2)
-I (../Inc/FreeRTOSConfig.h)(0x6A4B8F3B)
+I (../Inc/FreeRTOSConfig.h)(0x6A4CDDCC)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h)(0x69A78EEF)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h)(0x69A78EEF)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h)(0x69A78EEF)
@@ -3800,7 +3809,7 @@ I (C:\Software\Keil_v5\ARM\ARMCC\include\string.h)(0x5E8E3CC2)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h)(0x69A78EEF)
 I (C:\Software\Keil_v5\ARM\ARMCC\include\stddef.h)(0x5E8E3CC2)
 I (C:\Software\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5E8E3CC2)
-I (../Inc/FreeRTOSConfig.h)(0x6A4B8F3B)
+I (../Inc/FreeRTOSConfig.h)(0x6A4CDDCC)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h)(0x69A78EEF)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h)(0x69A78EEF)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h)(0x69A78EEF)
@@ -3814,7 +3823,7 @@ I (C:\Software\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5E8E3CC2)
 I (C:\Software\Keil_v5\ARM\ARMCC\include\string.h)(0x5E8E3CC2)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h)(0x69A78EEF)
 I (C:\Software\Keil_v5\ARM\ARMCC\include\stddef.h)(0x5E8E3CC2)
-I (../Inc/FreeRTOSConfig.h)(0x6A4B8F3B)
+I (../Inc/FreeRTOSConfig.h)(0x6A4CDDCC)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h)(0x69A78EEF)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h)(0x69A78EEF)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h)(0x69A78EEF)
@@ -3829,7 +3838,7 @@ I (C:\Software\Keil_v5\ARM\ARMCC\include\string.h)(0x5E8E3CC2)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h)(0x69A78EEF)
 I (C:\Software\Keil_v5\ARM\ARMCC\include\stddef.h)(0x5E8E3CC2)
 I (C:\Software\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5E8E3CC2)
-I (../Inc/FreeRTOSConfig.h)(0x6A4B8F3B)
+I (../Inc/FreeRTOSConfig.h)(0x6A4CDDCC)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h)(0x69A78EEF)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h)(0x69A78EEF)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h)(0x69A78EEF)
@@ -3844,7 +3853,7 @@ I (C:\Software\Keil_v5\ARM\ARMCC\include\stdlib.h)(0x5E8E3CC2)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h)(0x69A78EEF)
 I (C:\Software\Keil_v5\ARM\ARMCC\include\stddef.h)(0x5E8E3CC2)
 I (C:\Software\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5E8E3CC2)
-I (../Inc/FreeRTOSConfig.h)(0x6A4B8F3B)
+I (../Inc/FreeRTOSConfig.h)(0x6A4CDDCC)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h)(0x69A78EEF)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h)(0x69A78EEF)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h)(0x69A78EEF)
@@ -3860,7 +3869,7 @@ I (../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.h)(0x69A78EEF)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h)(0x69A78EEF)
 I (C:\Software\Keil_v5\ARM\ARMCC\include\stddef.h)(0x5E8E3CC2)
 I (C:\Software\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5E8E3CC2)
-I (../Inc/FreeRTOSConfig.h)(0x6A4B8F3B)
+I (../Inc/FreeRTOSConfig.h)(0x6A4CDDCC)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h)(0x69A78EEF)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h)(0x69A78EEF)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h)(0x69A78EEF)
@@ -3878,7 +3887,7 @@ I (C:\Software\Keil_v5\ARM\ARMCC\include\stdlib.h)(0x5E8E3CC2)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h)(0x69A78EEF)
 I (C:\Software\Keil_v5\ARM\ARMCC\include\stddef.h)(0x5E8E3CC2)
 I (C:\Software\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5E8E3CC2)
-I (../Inc/FreeRTOSConfig.h)(0x6A4B8F3B)
+I (../Inc/FreeRTOSConfig.h)(0x6A4CDDCC)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h)(0x69A78EEF)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h)(0x69A78EEF)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h)(0x69A78EEF)
@@ -3890,7 +3899,7 @@ F (../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F/port.c)(0x6
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h)(0x69A78EEF)
 I (C:\Software\Keil_v5\ARM\ARMCC\include\stddef.h)(0x5E8E3CC2)
 I (C:\Software\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5E8E3CC2)
-I (../Inc/FreeRTOSConfig.h)(0x6A4B8F3B)
+I (../Inc/FreeRTOSConfig.h)(0x6A4CDDCC)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h)(0x69A78EEF)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h)(0x69A78EEF)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h)(0x69A78EEF)

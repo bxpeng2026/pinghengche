@@ -59,6 +59,52 @@ extern char BT_UART1_RxString[];
 extern volatile uint8_t BT_UART1_RxStringReady;
 extern volatile uint16_t BT_UART1_RxStringLength;
 extern volatile uint32_t BT_UART1_RxOverflowCount;
+extern volatile int16_t MPU6050_GyroX_Raw;
+extern volatile int16_t MPU6050_GyroY_Raw;
+extern volatile int16_t MPU6050_GyroZ_Raw;
+extern volatile int16_t MPU6050_AccelX_Raw;
+extern volatile int16_t MPU6050_AccelY_Raw;
+extern volatile int16_t MPU6050_AccelZ_Raw;
+extern volatile int16_t MPU6050_Temp_Raw;
+extern volatile uint8_t MPU6050_RawBytes[];
+extern volatile uint8_t MPU6050_GyroDataReady;
+extern volatile HAL_StatusTypeDef MPU6050_LastStatus;
+extern volatile uint8_t MPU6050_ActiveI2CAddr;
+extern volatile uint8_t MPU6050_LastWhoAmI;
+extern volatile uint32_t MPU6050_ReadOkCount;
+extern volatile uint32_t MPU6050_ReadErrorCount;
+extern volatile uint8_t MPU6050_DebugStage;
+extern volatile uint32_t MPU6050_LastErrorCode;
+extern volatile uint8_t Balance_ControlEnabled;
+extern volatile uint8_t Balance_GyroX_Calibrated;
+extern volatile int16_t Balance_GyroX_OffsetRaw;
+extern volatile int16_t Balance_GyroX_ErrorRaw;
+extern volatile float_t Balance_GyroX_Dps;
+extern volatile uint8_t Balance_GyroY_Calibrated;
+extern volatile int16_t Balance_GyroY_OffsetRaw;
+extern volatile int16_t Balance_GyroY_ErrorRaw;
+extern volatile float_t Balance_GyroY_Dps;
+extern volatile float_t Balance_AccelAngleX_Deg;
+extern volatile float_t Balance_AccelAngleY_Deg;
+extern volatile float_t Balance_AccelAngleZ_Deg;
+extern volatile float_t Balance_AngleX_Deg;
+extern volatile float_t Balance_AngleX_ZeroDeg;
+extern volatile float_t Balance_AngleX_ErrorDeg;
+extern volatile float_t Balance_AngleY_Deg;
+extern volatile float_t Balance_AngleY_ZeroDeg;
+extern volatile float_t Balance_AngleY_ErrorDeg;
+extern volatile float_t Balance_AngleKpTorqueAPerDeg;
+extern volatile float_t Balance_GyroKdTorqueAPerDps;
+extern volatile float_t Balance_AngleDeadbandDeg;
+extern volatile float_t Balance_FallAngleDeg;
+extern volatile int8_t Balance_GyroX_Direction;
+extern volatile int8_t Balance_GyroY_Direction;
+extern volatile float_t Balance_MinTorqueA;
+extern volatile float_t Balance_MaxTorqueA;
+extern volatile float_t Balance_OutputTorqueA;
+extern volatile float_t Balance_TorqueSlewA_PerMs;
+extern volatile float_t Balance_Motor1_TorqueDirection;
+extern volatile float_t Balance_Motor2_TorqueDirection;
 
 void BT_UART1_SendString(const char *text);
 
@@ -109,7 +155,7 @@ void BT_UART1_SendString(const char *text);
 #define M1_PWM_EN_UVW_GPIO_Port GPIOA
 #define I2C_INT_Pin GPIO_PIN_10
 #define I2C_INT_GPIO_Port GPIOC
-#define KEY1_Pin GPIO_PIN_1
+#define KEY1_Pin GPIO_PIN_0
 #define KEY1_GPIO_Port GPIOD
 #define UART_TX_Pin GPIO_PIN_5
 #define UART_TX_GPIO_Port GPIOD

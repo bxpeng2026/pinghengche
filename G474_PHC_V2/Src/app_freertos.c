@@ -26,8 +26,8 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "i2c.h"
-#include "mc_api.h"
 #include "usart.h"
+#include "mc_api.h"
 #include <math.h>
 #include <stdio.h>
 #include <string.h>
@@ -51,6 +51,8 @@ typedef enum
   MPU6050_DMA_STATE_ACCEL_WAIT,
   MPU6050_DMA_STATE_GYRO_START,
   MPU6050_DMA_STATE_GYRO_WAIT,
+  MPU6050_DMA_STATE_INT_ENABLE_START,
+  MPU6050_DMA_STATE_INT_ENABLE_WAIT,
   MPU6050_DMA_STATE_READY,
   MPU6050_DMA_STATE_READ_WAIT
 } MPU6050_DmaState_t;
@@ -65,36 +67,43 @@ typedef enum
 #define MPU6050_REG_GYRO_CONFIG       0x1BU
 #define MPU6050_REG_ACCEL_CONFIG      0x1CU
 #define MPU6050_REG_ACCEL_XOUT_H      0x3BU
+#define MPU6050_REG_INT_ENABLE         0x38U
 #define MPU6050_REG_PWR_MGMT_1        0x6BU
 #define MPU6050_REG_WHO_AM_I          0x75U
 #define MPU6050_WHO_AM_I_VALUE        0x68U
-#define MPU6050_GYRO_LSB_PER_DPS      131.0f
-#define MPU6050_RAD_TO_DEG            57.2957795f
+#define MPU6050_INT_DATA_RDY_ENABLE    0x01U
 #define MPU6050_TASK_PERIOD_MS        1U
+#define TASK_5MS_PERIOD_MS            5U
 #define MPU6050_RETRY_DELAY_MS        100U
 #define MPU6050_MAX_READ_FAIL_COUNT   10U
 #define MPU6050_DMA_RX_SIZE           14U
 #define MPU6050_DMA_TIMEOUT_MS        10U
+#define MPU6050_GYRO_LSB_PER_DPS      65.5f 
+#define MPU6050_RAD_TO_DEG            57.2957795f
+#define MPU6050_GYRO_CALIBRATION_SAMPLES  500U
+#define MPU6050_SAMPLE_PERIOD_S        0.001f
+#define MPU6050_COMPLEMENTARY_ALPHA    0.99f
+
+#define BALANCE_KP_A_PER_DEG            0.3f
+#define BALANCE_KD_A_PER_DPS            0.02f
+#define BALANCE_MAX_CURRENT_A           1.0f
+#define BALANCE_MIN_CURRENT_A           0.0f
+#define BALANCE_ANGLE_ZERO_DEG          0.0f
+#define BALANCE_FALL_ANGLE_DEG          45.0f
+#define BALANCE_KEY_DEBOUNCE_MS         30U
+#define BALANCE_MOTOR1_DIRECTION        -1.0f
+#define BALANCE_MOTOR2_DIRECTION        1.0f
+#define BALANCE_COMMAND_TILT_DEG         3.0f
+#define BALANCE_SPEED_TARGET_RPM          300.0f
+#define BALANCE_SPEED_PI_KP_DEG_PER_RPM   0.004f
+#define BALANCE_SPEED_PI_KI_DEG_PER_RPM_S 0.008f
+#define BALANCE_SPEED_PI_PERIOD_S         0.010f
+#define BALANCE_SPEED_PI_MAX_TILT_DEG     6.0f
+#define BALANCE_TURN_CURRENT_A             0.1f
 
 #define BT_UART1_DMA_RX_SIZE          64U
 #define BT_UART1_RX_STRING_SIZE       64U
 #define BT_UART1_TX_TIMEOUT_MS        20U
-
-#define TASK_5MS_PERIOD_MS            5U
-#define BALANCE_TASK_PERIOD_SEC       0.001f
-#define BALANCE_FILTER_ALPHA          0.996f
-#define BALANCE_DEFAULT_ANGLE_KP_TORQUE_A_PER_DEG 0.03f
-#define BALANCE_DEFAULT_GYRO_KD_TORQUE_A_PER_DPS 0.005f
-#define BALANCE_DEFAULT_ANGLE_DEADBAND_DEG 1.0f
-#define BALANCE_DEFAULT_FALL_ANGLE_DEG 45.0f
-#define BALANCE_DEFAULT_MIN_TORQUE_A  0.0f
-#define BALANCE_DEFAULT_MAX_TORQUE_A  0.8f
-#define BALANCE_DEFAULT_TORQUE_SLEW_A_PER_MS 0.014f
-#define BALANCE_DEFAULT_MOTOR1_TORQUE_DIR 1.0f
-#define BALANCE_DEFAULT_MOTOR2_TORQUE_DIR -1.0f
-#define KEY1_TASK_PERIOD_MS           10U
-#define KEY1_DEBOUNCE_COUNT           3U
-#define KEY1_PRESSED_LEVEL            GPIO_PIN_RESET
 
 /* USER CODE END PD */
 
@@ -105,92 +114,83 @@ typedef enum
 
 /* Private variables ---------------------------------------------------------*/
 /* USER CODE BEGIN Variables */
-volatile int16_t MPU6050_GyroX_Raw = 0;
-volatile int16_t MPU6050_GyroY_Raw = 0;
-volatile int16_t MPU6050_GyroZ_Raw = 0;
-volatile int16_t MPU6050_AccelX_Raw = 0;
-volatile int16_t MPU6050_AccelY_Raw = 0;
-volatile int16_t MPU6050_AccelZ_Raw = 0;
-volatile int16_t MPU6050_Temp_Raw = 0;
-volatile uint8_t MPU6050_RawBytes[MPU6050_DMA_RX_SIZE];
-volatile uint8_t MPU6050_GyroDataReady = 0;
-volatile HAL_StatusTypeDef MPU6050_LastStatus = HAL_ERROR;
-volatile uint8_t MPU6050_LastWhoAmI = 0U;
-volatile uint32_t MPU6050_ReadOkCount = 0U;
-volatile uint32_t MPU6050_ReadErrorCount = 0U;
-volatile uint8_t MPU6050_ActiveI2CAddr = MPU6050_I2C_ADDR;
-volatile uint8_t MPU6050_DebugStage = 0U;
-volatile uint32_t MPU6050_LastErrorCode = 0U;
+volatile int16_t MPU6050_GyroX_Raw = 0;                         /* X 轴陀螺仪原始值 */
+volatile int16_t MPU6050_GyroY_Raw = 0;                         /* Y 轴陀螺仪原始值 */
+volatile int16_t MPU6050_GyroZ_Raw = 0;                         /* Z 轴陀螺仪原始值 */
+volatile int16_t MPU6050_AccelX_Raw = 0;                        /* X 轴加速度计原始值 */
+volatile int16_t MPU6050_AccelY_Raw = 0;                        /* Y 轴加速度计原始值 */
+volatile int16_t MPU6050_AccelZ_Raw = 0;                        /* Z 轴加速度计原始值 */
+volatile int16_t MPU6050_Temp_Raw = 0;                          /* 温度传感器原始值 */
+volatile float MPU6050_AngleX_Deg = 0.0f;                       /* X 轴互补滤波倾角，单位：度 */
+volatile float MPU6050_AngleY_Deg = 0.0f;                       /* Y 轴互补滤波倾角，单位：度 */
+volatile float MPU6050_GyroX_Dps = 0.0f;                        /* X 轴零偏校正后的角速度，单位：度每秒 */
+volatile float MPU6050_GyroY_Dps = 0.0f;                        /* Y 轴零偏校正后的角速度，单位：度每秒 */
+volatile int16_t MPU6050_GyroX_Bias_Raw = 0;                    /* X 轴陀螺仪零偏原始值 */
+volatile int16_t MPU6050_GyroY_Bias_Raw = 0;                    /* Y 轴陀螺仪零偏原始值 */
+volatile int16_t MPU6050_GyroZ_Bias_Raw = 0;                    /* Z 轴陀螺仪零偏原始值 */
+volatile uint16_t MPU6050_GyroCalibrationSampleCount = 0U;     /* 零偏校准已累计样本数 */
+volatile uint8_t MPU6050_GyroCalibrationDone = 0U;              /* 陀螺仪零偏校准完成标志 */
+volatile uint8_t MPU6050_RawBytes[MPU6050_DMA_RX_SIZE];         /* 最近一次 MPU6050 DMA 原始数据 */
+volatile uint8_t MPU6050_GyroDataReady = 0;                     /* 有效姿态数据就绪标志 */
+volatile uint32_t MPU6050_SampleSequence = 0U;                  /* 成功处理的样本序号 */
+volatile HAL_StatusTypeDef MPU6050_LastStatus = HAL_ERROR;      /* 最近一次 MPU6050 HAL 操作状态 */
+volatile uint8_t MPU6050_LastWhoAmI = 0U;                       /* 最近读取的 WHO_AM_I 寄存器值 */
+volatile uint32_t MPU6050_ReadOkCount = 0U;                     /* MPU6050 成功读取次数 */
+volatile uint32_t MPU6050_ReadErrorCount = 0U;                  /* MPU6050 读取或初始化错误次数 */
+volatile uint8_t MPU6050_ActiveI2CAddr = MPU6050_I2C_ADDR;      /* 当前使用的 MPU6050 I2C 地址 */
+volatile uint8_t MPU6050_DebugStage = 0U;                       /* MPU6050 状态机调试阶段 */
+volatile uint32_t MPU6050_LastErrorCode = 0U;                   /* 最近一次 I2C HAL 错误码 */
+volatile uint8_t BalanceControlEnabled = 0U;                    /* KEY1 控制的直立环使能标志 */
+volatile float BalanceTargetCurrentA = 0.0f;                    /* 直立环输出的目标 Iq，单位：安培 */
+volatile float BalanceTargetAngleDeg = 0.0f;                    /* 速度命令输出的目标倾角，单位：度 */
+volatile float BalanceTargetSpeedRpm = 0.0f;                    /* 蓝牙命令设定的目标车速，单位：rpm */
+volatile float BalanceTurnCurrentA = 0.0f;                      /* 差动转向叠加 Iq，单位：安培 */
 
-volatile uint8_t Balance_ControlEnabled = 0U;
-volatile uint8_t Balance_GyroX_Calibrated = 0U;
-volatile int16_t Balance_GyroX_OffsetRaw = 0;
-volatile int16_t Balance_GyroX_ErrorRaw = 0;
-volatile float_t Balance_GyroX_Dps = 0.0f;
-volatile uint8_t Balance_GyroY_Calibrated = 1U;
-volatile int16_t Balance_GyroY_OffsetRaw = 0;
-volatile int16_t Balance_GyroY_ErrorRaw = 0;
-volatile float_t Balance_GyroY_Dps = 0.0f;
-volatile float_t Balance_AccelAngleX_Deg = 0.0f;
-volatile float_t Balance_AccelAngleY_Deg = 0.0f;
-volatile float_t Balance_AccelAngleZ_Deg = 0.0f;
-volatile float_t Balance_AngleX_Deg = 0.0f;
-volatile float_t Balance_AngleX_ZeroDeg = 0.0f;
-volatile float_t Balance_AngleX_ErrorDeg = 0.0f;
-volatile float_t Balance_AngleY_Deg = 0.0f;
-volatile float_t Balance_AngleY_ZeroDeg = 0.0f;
-volatile float_t Balance_AngleY_ErrorDeg = 0.0f;
-volatile float_t Balance_AngleKpTorqueAPerDeg = BALANCE_DEFAULT_ANGLE_KP_TORQUE_A_PER_DEG;
-volatile float_t Balance_GyroKdTorqueAPerDps = BALANCE_DEFAULT_GYRO_KD_TORQUE_A_PER_DPS;
-volatile float_t Balance_AngleDeadbandDeg = BALANCE_DEFAULT_ANGLE_DEADBAND_DEG;
-volatile float_t Balance_FallAngleDeg = BALANCE_DEFAULT_FALL_ANGLE_DEG;
-volatile int8_t Balance_GyroX_Direction = -1;
-volatile int8_t Balance_GyroY_Direction = -1;
-volatile float_t Balance_MinTorqueA = BALANCE_DEFAULT_MIN_TORQUE_A;
-volatile float_t Balance_MaxTorqueA = BALANCE_DEFAULT_MAX_TORQUE_A;
-volatile float_t Balance_OutputTorqueA = 0.0f;
-volatile float_t Balance_TorqueSlewA_PerMs = BALANCE_DEFAULT_TORQUE_SLEW_A_PER_MS;
-volatile float_t Balance_Motor1_TorqueDirection = BALANCE_DEFAULT_MOTOR1_TORQUE_DIR;
-volatile float_t Balance_Motor2_TorqueDirection = BALANCE_DEFAULT_MOTOR2_TORQUE_DIR;
+char BT_UART1_RxString[BT_UART1_RX_STRING_SIZE];                /* 蓝牙串口接收完成的一行文本 */
+volatile uint8_t BT_UART1_RxStringReady = 0;                    /* 蓝牙串口文本接收完成标志 */
+volatile uint16_t BT_UART1_RxStringLength = 0;                  /* 蓝牙串口接收文本长度 */
+volatile uint32_t BT_UART1_RxOverflowCount = 0;                 /* 蓝牙串口接收缓冲区溢出次数 */
+volatile HAL_StatusTypeDef BT_UART1_LastRxStatus = HAL_ERROR;   /* 最近一次蓝牙串口接收状态 */
+volatile HAL_StatusTypeDef BT_UART1_LastTxStatus = HAL_OK;      /* 最近一次蓝牙串口发送状态 */
 
-char BT_UART1_RxString[BT_UART1_RX_STRING_SIZE];
-volatile uint8_t BT_UART1_RxStringReady = 0;
-volatile uint16_t BT_UART1_RxStringLength = 0;
-volatile uint32_t BT_UART1_RxOverflowCount = 0;
-volatile HAL_StatusTypeDef BT_UART1_LastRxStatus = HAL_ERROR;
-volatile HAL_StatusTypeDef BT_UART1_LastTxStatus = HAL_OK;
-
-static uint8_t Balance_FilterInitialized = 0U;
-static uint8_t Balance_StartRequested = 0U;
-static float_t Balance_LastOutputTorqueA = 0.0f;
-static uint8_t MPU6050_InitDone = 0U;
-static uint8_t MPU6050_InitDelayMs = 100U;
-static uint8_t MPU6050_RetryDelayMs = 0U;
-static uint8_t MPU6050_ReadFailCount = 0U;
-static MPU6050_DmaState_t MPU6050_DmaState = MPU6050_DMA_STATE_WHO_AM_I_START;
-static uint8_t MPU6050_DmaRxBuffer[MPU6050_DMA_RX_SIZE];
-static uint8_t MPU6050_DmaWhoAmIBuffer[1];
-static uint8_t MPU6050_DmaTxValue = 0U;
-static uint8_t MPU6050_PostWriteDelayMs = 0U;
-static uint8_t MPU6050_DmaElapsedMs = 0U;
-static volatile uint8_t MPU6050_DmaRxComplete = 0U;
-static volatile uint8_t MPU6050_DmaTxComplete = 0U;
-static volatile uint8_t MPU6050_DmaError = 0U;
-static uint8_t BT_UART1_DmaRxBuffer[BT_UART1_DMA_RX_SIZE];
-static char BT_UART1_RxBuildBuffer[BT_UART1_RX_STRING_SIZE];
-static uint16_t BT_UART1_RxBuildLength = 0;
-static uint8_t BT_UART1_RxStarted = 0;
+static volatile uint8_t MPU6050_InitDone = 0U;                  /* MPU6050 初始化完成标志 */
+static uint8_t MPU6050_InitDelayMs = 100U;                      /* 上电后初始化延迟计数，单位：毫秒 */
+static uint8_t MPU6050_RetryDelayMs = 0U;                       /* I2C 失败后的重试延迟计数，单位：毫秒 */
+static uint8_t MPU6050_ReadFailCount = 0U;                      /* 连续读取失败次数 */
+static volatile MPU6050_DmaState_t MPU6050_DmaState = MPU6050_DMA_STATE_WHO_AM_I_START; /* MPU6050 DMA 状态机当前状态 */
+static uint8_t MPU6050_DmaRxBuffer[MPU6050_DMA_RX_SIZE];        /* MPU6050 DMA 读取缓冲区 */
+static uint8_t MPU6050_DmaWhoAmIBuffer[1];                      /* WHO_AM_I DMA 读取缓冲区 */
+static uint8_t MPU6050_DmaTxValue = 0U;                         /* MPU6050 DMA 写入的单字节数据 */
+static uint8_t MPU6050_PostWriteDelayMs = 0U;                   /* 寄存器写入后的等待计数，单位：毫秒 */
+static uint8_t MPU6050_DmaElapsedMs = 0U;                       /* 当前 DMA 操作已等待时间，单位：毫秒 */
+static int32_t MPU6050_GyroX_BiasSum = 0;                       /* X 轴零偏校准原始值累计和 */
+static int32_t MPU6050_GyroY_BiasSum = 0;                       /* Y 轴零偏校准原始值累计和 */
+static int32_t MPU6050_GyroZ_BiasSum = 0;                       /* Z 轴零偏校准原始值累计和 */
+static float MPU6050_FilteredAngleX_Deg = 0.0f;                 /* X 轴互补滤波内部状态，单位：度 */
+static float MPU6050_FilteredAngleY_Deg = 0.0f;                 /* Y 轴互补滤波内部状态，单位：度 */
+static volatile uint8_t MPU6050_DmaRxComplete = 0U;             /* MPU6050 DMA 读取完成标志 */
+static volatile uint8_t MPU6050_DmaTxComplete = 0U;             /* MPU6050 DMA 写入完成标志 */
+static volatile uint8_t MPU6050_DmaError = 0U;                  /* MPU6050 I2C DMA 错误标志 */
+static volatile uint8_t MPU6050_DataReadyPending = 0U;          /* MPU6050 数据就绪中断待处理标志 */
+static uint8_t BalanceKeyPressed = 0U;                          /* KEY1 按下状态锁存 */
+static uint8_t BalanceKeyDebounceMs = 0U;                       /* KEY1 按键消抖计数，单位：毫秒 */
+static uint8_t BalanceMotorStartRequested = 0U;                 /* 两台电机的直立控制启动请求标志 */
+static float BalanceSpeedPiIntegralDeg = 0.0f;                  /* 速度 PI 的积分输出，单位：度 */
+static uint8_t BT_UART1_DmaRxBuffer[BT_UART1_DMA_RX_SIZE];      /* 蓝牙串口 DMA 接收缓冲区 */
+static char BT_UART1_RxBuildBuffer[BT_UART1_RX_STRING_SIZE];    /* 蓝牙串口当前正在拼接的文本 */
+static uint16_t BT_UART1_RxBuildLength = 0;                     /* 当前正在拼接的文本长度 */
+static uint8_t BT_UART1_RxStarted = 0;                          /* 蓝牙串口 DMA 接收已启动标志 */
 
 /* USER CODE END Variables */
-osThreadId mediumFrequencyHandle;
-osThreadId safetyHandle;
-osThreadId TASK_5MSHandle;
-osThreadId TASK_10MSHandle;
-osThreadId TASK_20MSHandle;
-osThreadId TASK_50MSHandle;
-osThreadId TASK_100MSHandle;
-osThreadId TASK_1000MSHandle;
-osThreadId TASK_1MSHandle;
+osThreadId mediumFrequencyHandle;                               /* 中频任务线程句柄 */
+osThreadId safetyHandle;                                        /* 安全任务线程句柄 */
+osThreadId TASK_5MSHandle;                                      /* 5 毫秒周期任务线程句柄 */
+osThreadId TASK_10MSHandle;                                     /* 10 毫秒周期任务线程句柄 */
+osThreadId TASK_20MSHandle;                                     /* 20 毫秒周期任务线程句柄 */
+osThreadId TASK_50MSHandle;                                     /* 50 毫秒周期任务线程句柄 */
+osThreadId TASK_100MSHandle;                                    /* 100 毫秒周期任务线程句柄 */
+osThreadId TASK_1000MSHandle;                                   /* 1000 毫秒周期任务线程句柄 */
+osThreadId TASK_1MSHandle;                                      /* MPU6050 1 毫秒任务线程句柄 */
 
 /* Private function prototypes -----------------------------------------------*/
 /* USER CODE BEGIN FunctionPrototypes */
@@ -199,17 +199,12 @@ static HAL_StatusTypeDef MPU6050_StartWriteDma(uint8_t reg, uint8_t value);
 static uint8_t MPU6050_DmaTimedOut(void);
 static void MPU6050_HandleInitError(void);
 static void MPU6050_HandleReadError(void);
+static void MPU6050_ResetGyroCalibration(void);
 static void MPU6050_ProcessDmaSample(void);
 static void MPU6050_Update1ms(void);
-static float_t Balance_ApplyTorqueLimitA(float_t torqueA);
-static float_t Balance_ApplyTorqueSlewA(float_t torqueA);
-static void Balance_ResetTorqueOutput(void);
-static void Balance_CommandTorqueA(float_t forwardTorqueA);
-static void Balance_Control1ms(void);
-static void Balance_ServiceStartRequest(void);
-static void Balance_StartControl(void);
-static void Balance_StopControl(void);
-static void KEY1_Task10ms(void);
+static void MPU6050_NotifyTaskFromISR(void);
+static void BalanceControl_ApplyCurrent(float currentA);
+static void BalanceControl_Update1ms(void);
 static HAL_StatusTypeDef BT_UART1_StartReceive(void);
 static void BT_UART1_CommitRxString(void);
 static void BT_UART1_ProcessByte(uint8_t data);
@@ -290,7 +285,7 @@ void MX_FREERTOS_Init(void) {
   TASK_1000MSHandle = osThreadCreate(osThread(TASK_1000MS), NULL);
 
   /* definition and creation of TASK_1MS */
-  osThreadDef(TASK_1MS, TASK_1MS_FUN, osPriorityNormal, 0, 256);
+  osThreadDef(TASK_1MS, TASK_1MS_FUN, osPriorityAboveNormal, 0, 256);
   TASK_1MSHandle = osThreadCreate(osThread(TASK_1MS), NULL);
 
   /* USER CODE BEGIN RTOS_THREADS */
@@ -347,13 +342,78 @@ void TASK_5MS_FUN(void const * argument)
 void TASK_10MS_FUN(void const * argument)
 {
   /* USER CODE BEGIN TASK_10MS_FUN */
-  TickType_t lastWakeTime = xTaskGetTickCount();
+  char command[BT_UART1_RX_STRING_SIZE];
+  float motor1SpeedRpm;
+  float motor2SpeedRpm;
+  float measuredSpeedRpm;
+  float speedErrorRpm;
+  float targetAngleDeg;
 
   /* Infinite loop */
   for(;;)
   {
-    KEY1_Task10ms();
-    vTaskDelayUntil(&lastWakeTime, pdMS_TO_TICKS(KEY1_TASK_PERIOD_MS));
+    if (0U != BT_UART1_RxStringReady)
+    {
+      taskENTER_CRITICAL();
+      (void)memcpy(command, BT_UART1_RxString, sizeof(command));
+      BT_UART1_RxStringReady = 0U;
+      taskEXIT_CRITICAL();
+
+      if (0 == strcmp(command, "forward"))
+      {
+        BalanceTargetSpeedRpm = BALANCE_SPEED_TARGET_RPM;
+      }
+      else if (0 == strcmp(command, "backward"))
+      {
+        BalanceTargetSpeedRpm = -BALANCE_SPEED_TARGET_RPM;
+      }
+      else if (0 == strcmp(command, "stop"))
+      {
+        BalanceTargetSpeedRpm = 0.0f;
+        BalanceTargetAngleDeg = 0.0f;
+        BalanceSpeedPiIntegralDeg = 0.0f;
+        BalanceTurnCurrentA = 0.0f;
+      }
+      else if (0 == strcmp(command, "left"))
+      {
+        BalanceTurnCurrentA = BALANCE_TURN_CURRENT_A;
+      }
+      else if (0 == strcmp(command, "right"))
+      {
+        BalanceTurnCurrentA = -BALANCE_TURN_CURRENT_A;
+      }
+    }
+
+    motor1SpeedRpm = MC_GetAverageMecSpeedMotor1_F();
+    motor2SpeedRpm = MC_GetAverageMecSpeedMotor2_F();
+    measuredSpeedRpm = (motor1SpeedRpm - motor2SpeedRpm) * 0.5f;
+    speedErrorRpm = BalanceTargetSpeedRpm - measuredSpeedRpm;
+
+    BalanceSpeedPiIntegralDeg += BALANCE_SPEED_PI_KI_DEG_PER_RPM_S *
+                                 speedErrorRpm *
+                                 BALANCE_SPEED_PI_PERIOD_S;
+    if (BalanceSpeedPiIntegralDeg > BALANCE_SPEED_PI_MAX_TILT_DEG)
+    {
+      BalanceSpeedPiIntegralDeg = BALANCE_SPEED_PI_MAX_TILT_DEG;
+    }
+    else if (BalanceSpeedPiIntegralDeg < -BALANCE_SPEED_PI_MAX_TILT_DEG)
+    {
+      BalanceSpeedPiIntegralDeg = -BALANCE_SPEED_PI_MAX_TILT_DEG;
+    }
+
+    targetAngleDeg = -((BALANCE_SPEED_PI_KP_DEG_PER_RPM * speedErrorRpm) +
+                       BalanceSpeedPiIntegralDeg);
+    if (targetAngleDeg > BALANCE_SPEED_PI_MAX_TILT_DEG)
+    {
+      targetAngleDeg = BALANCE_SPEED_PI_MAX_TILT_DEG;
+    }
+    else if (targetAngleDeg < -BALANCE_SPEED_PI_MAX_TILT_DEG)
+    {
+      targetAngleDeg = -BALANCE_SPEED_PI_MAX_TILT_DEG;
+    }
+    BalanceTargetAngleDeg = targetAngleDeg;
+
+    osDelay(10);
   }
   /* USER CODE END TASK_10MS_FUN */
 }
@@ -433,9 +493,6 @@ void TASK_1000MS_FUN(void const * argument)
   int16_t gyroXRaw;
   int16_t gyroYRaw;
   int16_t gyroZRaw;
-  int32_t angleYCentiDeg;
-  int32_t angleErrCentiDeg;
-  int32_t gyroYCentiDps;
   int length;
 
   /* Infinite loop */
@@ -452,10 +509,6 @@ void TASK_1000MS_FUN(void const * argument)
     {
       rawBytes[rawIndex] = MPU6050_RawBytes[rawIndex];
     }
-
-    angleYCentiDeg = (int32_t)(Balance_AngleY_Deg * 100.0f);
-    angleErrCentiDeg = (int32_t)(Balance_AngleY_ErrorDeg * 100.0f);
-    gyroYCentiDps = (int32_t)(Balance_GyroY_Dps * 100.0f);
 
     BT_UART1_SendString("\x4D\x50\x55\x36\x30\x35\x30\xE7\x8A\xB6\xE6\x80\x81\xE4\xBF\xA1\xE6\x81\xAF\x3A\r\n");
 
@@ -481,15 +534,6 @@ void TASK_1000MS_FUN(void const * argument)
     if (length > 0) { BT_UART1_SendString(uartText); }
 
     length = snprintf(uartText, sizeof(uartText), "\xE9\x99\x80\xE8\x9E\xBA\xE4\xBB\xAA\x5A\xE5\x8E\x9F\xE5\xA7\x8B\xE5\x80\xBC\x3A %d\r\n", (int)gyroZRaw);
-    if (length > 0) { BT_UART1_SendString(uartText); }
-
-    length = snprintf(uartText, sizeof(uartText), "\xE5\xBD\x93\xE5\x89\x8D\xE8\xA7\x92\xE5\xBA\xA6\x59\x28\x30\x2E\x30\x31\xE5\xBA\xA6\x29\x3A %ld\r\n", (long)angleYCentiDeg);
-    if (length > 0) { BT_UART1_SendString(uartText); }
-
-    length = snprintf(uartText, sizeof(uartText), "\xE8\xA7\x92\xE5\xBA\xA6\xE8\xAF\xAF\xE5\xB7\xAE\x28\x30\x2E\x30\x31\xE5\xBA\xA6\x29\x3A %ld\r\n", (long)angleErrCentiDeg);
-    if (length > 0) { BT_UART1_SendString(uartText); }
-
-    length = snprintf(uartText, sizeof(uartText), "\xE8\xA7\x92\xE9\x80\x9F\xE5\xBA\xA6\x59\x28\x30\x2E\x30\x31\xE5\xBA\xA6\x2F\xE7\xA7\x92\x29\x3A %ld\r\n", (long)gyroYCentiDps);
     if (length > 0) { BT_UART1_SendString(uartText); }
 
     length = snprintf(uartText, sizeof(uartText), "\xE8\xAF\xBB\xE5\x8F\x96\xE6\x88\x90\xE5\x8A\x9F\xE6\xAC\xA1\xE6\x95\xB0\x3A %lu\r\n", (unsigned long)MPU6050_ReadOkCount);
@@ -537,15 +581,12 @@ void TASK_1000MS_FUN(void const * argument)
 void TASK_1MS_FUN(void const * argument)
 {
   /* USER CODE BEGIN TASK_1MS_FUN */
-  TickType_t lastWakeTime = xTaskGetTickCount();
-
   /* Infinite loop */
   for(;;)
   {
+    (void)ulTaskNotifyTake(pdTRUE, pdMS_TO_TICKS(MPU6050_TASK_PERIOD_MS));
     MPU6050_Update1ms();
-    Balance_ServiceStartRequest();
-    Balance_Control1ms();
-    vTaskDelayUntil(&lastWakeTime, pdMS_TO_TICKS(MPU6050_TASK_PERIOD_MS));
+    BalanceControl_Update1ms();
   }
   /* USER CODE END TASK_1MS_FUN */
 }
@@ -613,6 +654,8 @@ static uint8_t MPU6050_DmaTimedOut(void)
 static void MPU6050_HandleInitError(void)
 {
   MPU6050_GyroDataReady = 0U;
+  MPU6050_ResetGyroCalibration();
+  MPU6050_DataReadyPending = 0U;
   MPU6050_InitDone = 0U;
   MPU6050_ReadErrorCount++;
   MPU6050_RetryDelayMs = MPU6050_RETRY_DELAY_MS;
@@ -623,6 +666,7 @@ static void MPU6050_HandleInitError(void)
 static void MPU6050_HandleReadError(void)
 {
   MPU6050_GyroDataReady = 0U;
+  MPU6050_DataReadyPending = 0U;
   MPU6050_ReadErrorCount++;
   MPU6050_LastErrorCode = hi2c1.ErrorCode;
 
@@ -643,9 +687,29 @@ static void MPU6050_HandleReadError(void)
   }
 }
 
+static void MPU6050_ResetGyroCalibration(void)
+{
+  MPU6050_GyroX_BiasSum = 0;
+  MPU6050_GyroY_BiasSum = 0;
+  MPU6050_GyroZ_BiasSum = 0;
+  MPU6050_GyroX_Bias_Raw = 0;
+  MPU6050_GyroY_Bias_Raw = 0;
+  MPU6050_GyroZ_Bias_Raw = 0;
+  MPU6050_GyroCalibrationSampleCount = 0U;
+  MPU6050_GyroCalibrationDone = 0U;
+  MPU6050_GyroX_Dps = 0.0f;
+  MPU6050_GyroY_Dps = 0.0f;
+  MPU6050_FilteredAngleX_Deg = 0.0f;
+  MPU6050_FilteredAngleY_Deg = 0.0f;
+  MPU6050_AngleX_Deg = 0.0f;
+  MPU6050_AngleY_Deg = 0.0f;
+}
+
 static void MPU6050_ProcessDmaSample(void)
 {
   uint8_t index;
+  float accelAngleXDeg;
+  float accelAngleYDeg;
 
   for (index = 0U; index < MPU6050_DMA_RX_SIZE; index++)
   {
@@ -659,7 +723,53 @@ static void MPU6050_ProcessDmaSample(void)
   MPU6050_GyroX_Raw = (int16_t)(((uint16_t)MPU6050_DmaRxBuffer[8] << 8) | MPU6050_DmaRxBuffer[9]);
   MPU6050_GyroY_Raw = (int16_t)(((uint16_t)MPU6050_DmaRxBuffer[10] << 8) | MPU6050_DmaRxBuffer[11]);
   MPU6050_GyroZ_Raw = (int16_t)(((uint16_t)MPU6050_DmaRxBuffer[12] << 8) | MPU6050_DmaRxBuffer[13]);
+    accelAngleXDeg = atan2f((float)MPU6050_AccelY_Raw,
+             (float)MPU6050_AccelZ_Raw) * MPU6050_RAD_TO_DEG;
+    accelAngleYDeg = atan2f(-(float)MPU6050_AccelX_Raw,
+             sqrtf(((float)MPU6050_AccelY_Raw * (float)MPU6050_AccelY_Raw) +
+               ((float)MPU6050_AccelZ_Raw * (float)MPU6050_AccelZ_Raw))) * MPU6050_RAD_TO_DEG;
+
+  if (0U == MPU6050_GyroCalibrationDone)
+  {
+    MPU6050_GyroX_BiasSum += (int32_t)MPU6050_GyroX_Raw;
+    MPU6050_GyroY_BiasSum += (int32_t)MPU6050_GyroY_Raw;
+    MPU6050_GyroZ_BiasSum += (int32_t)MPU6050_GyroZ_Raw;
+    MPU6050_GyroCalibrationSampleCount++;
+
+    if (MPU6050_GyroCalibrationSampleCount >= MPU6050_GYRO_CALIBRATION_SAMPLES)
+    {
+      MPU6050_GyroX_Bias_Raw = (int16_t)(MPU6050_GyroX_BiasSum / (int32_t)MPU6050_GYRO_CALIBRATION_SAMPLES);
+      MPU6050_GyroY_Bias_Raw = (int16_t)(MPU6050_GyroY_BiasSum / (int32_t)MPU6050_GYRO_CALIBRATION_SAMPLES);
+      MPU6050_GyroZ_Bias_Raw = (int16_t)(MPU6050_GyroZ_BiasSum / (int32_t)MPU6050_GYRO_CALIBRATION_SAMPLES);
+      MPU6050_GyroCalibrationDone = 1U;
+      MPU6050_FilteredAngleX_Deg = accelAngleXDeg;
+      MPU6050_FilteredAngleY_Deg = accelAngleYDeg;
+    }
+  }
+
+  if (0U != MPU6050_GyroCalibrationDone)
+  {
+    MPU6050_GyroX_Dps = ((float)MPU6050_GyroX_Raw - (float)MPU6050_GyroX_Bias_Raw) / MPU6050_GYRO_LSB_PER_DPS;
+    MPU6050_GyroY_Dps = ((float)MPU6050_GyroY_Raw - (float)MPU6050_GyroY_Bias_Raw) / MPU6050_GYRO_LSB_PER_DPS;
+    MPU6050_FilteredAngleX_Deg = (MPU6050_COMPLEMENTARY_ALPHA *
+                                  (MPU6050_FilteredAngleX_Deg +
+                                   (MPU6050_GyroX_Dps * MPU6050_SAMPLE_PERIOD_S))) +
+                                 ((1.0f - MPU6050_COMPLEMENTARY_ALPHA) * accelAngleXDeg);
+    MPU6050_FilteredAngleY_Deg = (MPU6050_COMPLEMENTARY_ALPHA *
+                                  (MPU6050_FilteredAngleY_Deg +
+                                   (MPU6050_GyroY_Dps * MPU6050_SAMPLE_PERIOD_S))) +
+                                 ((1.0f - MPU6050_COMPLEMENTARY_ALPHA) * accelAngleYDeg);
+    MPU6050_AngleX_Deg = MPU6050_FilteredAngleX_Deg;
+    MPU6050_AngleY_Deg = MPU6050_FilteredAngleY_Deg;
+  }
+  else
+  {
+    MPU6050_GyroX_Dps = 0.0f;
+    MPU6050_GyroY_Dps = 0.0f;
+  }
+
   MPU6050_GyroDataReady = 1U;
+  MPU6050_SampleSequence++;
   MPU6050_ReadFailCount = 0U;
   MPU6050_DebugStage = 100U;
   MPU6050_ReadOkCount++;
@@ -688,6 +798,7 @@ static void MPU6050_Update1ms(void)
       MPU6050_ActiveI2CAddr = MPU6050_I2C_ADDR;
       MPU6050_GyroDataReady = 0U;
       MPU6050_InitDone = 0U;
+      MPU6050_ResetGyroCalibration();
       MPU6050_DebugStage = 2U;
       status = MPU6050_StartReadDma(MPU6050_REG_WHO_AM_I,
                                     MPU6050_DmaWhoAmIBuffer,
@@ -812,7 +923,7 @@ static void MPU6050_Update1ms(void)
 
     case MPU6050_DMA_STATE_CONFIG_START:
       MPU6050_DebugStage = 6U;
-      status = MPU6050_StartWriteDma(MPU6050_REG_CONFIG, 0x03U);
+      status = MPU6050_StartWriteDma(MPU6050_REG_CONFIG, 0x01U);
       if (HAL_OK == status)
       {
         MPU6050_DmaState = MPU6050_DMA_STATE_CONFIG_WAIT;
@@ -845,7 +956,7 @@ static void MPU6050_Update1ms(void)
 
     case MPU6050_DMA_STATE_ACCEL_START:
       MPU6050_DebugStage = 7U;
-      status = MPU6050_StartWriteDma(MPU6050_REG_ACCEL_CONFIG, 0x00U);
+      status = MPU6050_StartWriteDma(MPU6050_REG_ACCEL_CONFIG, 0x08U);
       if (HAL_OK == status)
       {
         MPU6050_DmaState = MPU6050_DMA_STATE_ACCEL_WAIT;
@@ -878,7 +989,7 @@ static void MPU6050_Update1ms(void)
 
     case MPU6050_DMA_STATE_GYRO_START:
       MPU6050_DebugStage = 8U;
-      status = MPU6050_StartWriteDma(MPU6050_REG_GYRO_CONFIG, 0x00U);
+      status = MPU6050_StartWriteDma(MPU6050_REG_GYRO_CONFIG, 0x08U);
       if (HAL_OK == status)
       {
         MPU6050_DmaState = MPU6050_DMA_STATE_GYRO_WAIT;
@@ -890,6 +1001,39 @@ static void MPU6050_Update1ms(void)
       break;
 
     case MPU6050_DMA_STATE_GYRO_WAIT:
+      if (0U != MPU6050_DmaError)
+      {
+        MPU6050_HandleInitError();
+      }
+      else if (0U != MPU6050_DmaTxComplete)
+      {
+        MPU6050_DmaTxComplete = 0U;
+        MPU6050_DmaState = MPU6050_DMA_STATE_INT_ENABLE_START;
+      }
+      else if (0U != MPU6050_DmaTimedOut())
+      {
+        MPU6050_HandleInitError();
+      }
+      else
+      {
+        /* Wait for DMA completion. */
+      }
+      break;
+
+    case MPU6050_DMA_STATE_INT_ENABLE_START:
+      status = MPU6050_StartWriteDma(MPU6050_REG_INT_ENABLE,
+                                     MPU6050_INT_DATA_RDY_ENABLE);
+      if (HAL_OK == status)
+      {
+        MPU6050_DmaState = MPU6050_DMA_STATE_INT_ENABLE_WAIT;
+      }
+      else
+      {
+        MPU6050_HandleInitError();
+      }
+      break;
+
+    case MPU6050_DMA_STATE_INT_ENABLE_WAIT:
       if (0U != MPU6050_DmaError)
       {
         MPU6050_HandleInitError();
@@ -918,6 +1062,13 @@ static void MPU6050_Update1ms(void)
         MPU6050_DmaState = MPU6050_DMA_STATE_WHO_AM_I_START;
         break;
       }
+
+      if (0U == MPU6050_DataReadyPending)
+      {
+        break;
+      }
+
+      MPU6050_DataReadyPending = 0U;
       MPU6050_DebugStage = 10U;
       status = MPU6050_StartReadDma(MPU6050_REG_ACCEL_XOUT_H,
                                     MPU6050_DmaRxBuffer,
@@ -960,311 +1111,129 @@ static void MPU6050_Update1ms(void)
   }
 }
 
-static float_t Balance_ApplyTorqueLimitA(float_t torqueA)
+static void BalanceControl_ApplyCurrent(float currentA)
 {
-  float_t minTorque = Balance_MinTorqueA;
-  float_t maxTorque = Balance_MaxTorqueA;
+  qd_f_t motor1CurrentReference;
+  qd_f_t motor2CurrentReference;
 
-  if (minTorque < 0.0f)
-  {
-    minTorque = -minTorque;
-  }
+  motor1CurrentReference.d = 0.0f;
+  motor1CurrentReference.q = (BALANCE_MOTOR1_DIRECTION * currentA) +
+                             BalanceTurnCurrentA;
+  motor2CurrentReference.d = 0.0f;
+  motor2CurrentReference.q = (BALANCE_MOTOR2_DIRECTION * currentA) +
+                             BalanceTurnCurrentA;
 
-  if (maxTorque < 0.0f)
+  if (motor1CurrentReference.q > BALANCE_MAX_CURRENT_A)
   {
-    maxTorque = -maxTorque;
+    motor1CurrentReference.q = BALANCE_MAX_CURRENT_A;
   }
-
-  if (torqueA > 0.0f)
+  else if (motor1CurrentReference.q < -BALANCE_MAX_CURRENT_A)
   {
-    if (torqueA < minTorque)
-    {
-      torqueA = minTorque;
-    }
-    else if (torqueA > maxTorque)
-    {
-      torqueA = maxTorque;
-    }
-    else
-    {
-      /* Keep torqueA unchanged. */
-    }
-  }
-  else if (torqueA < 0.0f)
-  {
-    if (torqueA > -minTorque)
-    {
-      torqueA = -minTorque;
-    }
-    else if (torqueA < -maxTorque)
-    {
-      torqueA = -maxTorque;
-    }
-    else
-    {
-      /* Keep torqueA unchanged. */
-    }
-  }
-  else
-  {
-    /* Keep zero torque unchanged. */
+    motor1CurrentReference.q = -BALANCE_MAX_CURRENT_A;
   }
 
-  return torqueA;
+  if (motor2CurrentReference.q > BALANCE_MAX_CURRENT_A)
+  {
+    motor2CurrentReference.q = BALANCE_MAX_CURRENT_A;
+  }
+  else if (motor2CurrentReference.q < -BALANCE_MAX_CURRENT_A)
+  {
+    motor2CurrentReference.q = -BALANCE_MAX_CURRENT_A;
+  }
+
+  MC_SetCurrentReferenceMotor1_F(motor1CurrentReference);
+  MC_SetCurrentReferenceMotor2_F(motor2CurrentReference);
 }
 
-static float_t Balance_ApplyTorqueSlewA(float_t torqueA)
+static void BalanceControl_Update1ms(void)
 {
-  float_t maxStep = Balance_TorqueSlewA_PerMs;
-  float_t deltaTorque;
+  uint8_t keyPressed;
+  float targetCurrentA;
 
-  if (maxStep < 0.0f)
+  keyPressed = (GPIO_PIN_RESET == HAL_GPIO_ReadPin(KEY1_GPIO_Port, KEY1_Pin)) ? 1U : 0U;
+
+  if (BalanceKeyDebounceMs > 0U)
   {
-    maxStep = -maxStep;
+    BalanceKeyDebounceMs--;
   }
 
-  if (maxStep <= 0.0f)
+  if ((0U != keyPressed) && (0U == BalanceKeyPressed) && (0U == BalanceKeyDebounceMs))
   {
-    Balance_LastOutputTorqueA = torqueA;
-    return torqueA;
-  }
+    BalanceKeyPressed = 1U;
+    BalanceKeyDebounceMs = BALANCE_KEY_DEBOUNCE_MS;
+    BalanceControlEnabled = (0U == BalanceControlEnabled) ? 1U : 0U;
 
-  deltaTorque = torqueA - Balance_LastOutputTorqueA;
-  if (deltaTorque > maxStep)
-  {
-    deltaTorque = maxStep;
-  }
-  else if (deltaTorque < -maxStep)
-  {
-    deltaTorque = -maxStep;
-  }
-  else
-  {
-    /* Use the requested delta directly. */
-  }
-
-  Balance_LastOutputTorqueA += deltaTorque;
-  return Balance_LastOutputTorqueA;
-}
-
-static void Balance_ResetTorqueOutput(void)
-{
-  Balance_LastOutputTorqueA = 0.0f;
-  Balance_OutputTorqueA = 0.0f;
-  Balance_CommandTorqueA(0.0f);
-}
-
-static void Balance_CommandTorqueA(float_t forwardTorqueA)
-{
-  qd_f_t motor1CurrentRef;
-  qd_f_t motor2CurrentRef;
-
-  forwardTorqueA = Balance_ApplyTorqueLimitA(forwardTorqueA);
-
-  motor1CurrentRef.q = forwardTorqueA * Balance_Motor1_TorqueDirection;
-  motor1CurrentRef.d = 0.0f;
-  motor2CurrentRef.q = forwardTorqueA * Balance_Motor2_TorqueDirection;
-  motor2CurrentRef.d = 0.0f;
-
-  if ((RUN == MC_GetSTMStateMotor1()) && (RUN == MC_GetSTMStateMotor2()))
-  {
-    MC_SetCurrentReferenceMotor1_F(motor1CurrentRef);
-    MC_SetCurrentReferenceMotor2_F(motor2CurrentRef);
-  }
-}
-
-static void Balance_Control1ms(void)
-{
-  int16_t gyroYRaw;
-  int16_t gyroYError;
-  float_t accelAngleXDeg;
-  float_t accelAngleYDeg;
-  float_t accelAngleZDeg;
-  float_t accelXYMagnitude;
-  float_t gyroYDps;
-  float_t angleYDeg;
-  float_t angleErrorDeg;
-  float_t outputTorqueA;
-
-  if (0U == MPU6050_GyroDataReady)
-  {
-    if (0U != Balance_ControlEnabled)
+    if (0U == BalanceControlEnabled)
     {
-      Balance_ResetTorqueOutput();
+      BalanceTargetCurrentA = 0.0f;
+      BalanceTargetAngleDeg = 0.0f;
+      BalanceTurnCurrentA = 0.0f;
+      BalanceControl_ApplyCurrent(0.0f);
+      (void)MC_StopMotor1();
+      (void)MC_StopMotor2();
+      BalanceMotorStartRequested = 0U;
     }
-    return;
   }
-
-  gyroYRaw = MPU6050_GyroY_Raw;
-  accelAngleXDeg = atan2f((float_t)MPU6050_AccelX_Raw,
-                          (float_t)MPU6050_AccelZ_Raw) * MPU6050_RAD_TO_DEG;
-  accelAngleYDeg = atan2f((float_t)MPU6050_AccelY_Raw,
-                          (float_t)MPU6050_AccelZ_Raw) * MPU6050_RAD_TO_DEG;
-  accelXYMagnitude = sqrtf(((float_t)MPU6050_AccelX_Raw * (float_t)MPU6050_AccelX_Raw) +
-                           ((float_t)MPU6050_AccelY_Raw * (float_t)MPU6050_AccelY_Raw));
-  accelAngleZDeg = atan2f(accelXYMagnitude,
-                          (float_t)MPU6050_AccelZ_Raw) * MPU6050_RAD_TO_DEG;
-
-  Balance_AccelAngleX_Deg = accelAngleXDeg;
-  Balance_AccelAngleY_Deg = accelAngleYDeg;
-  Balance_AccelAngleZ_Deg = accelAngleZDeg;
-
-  gyroYError = (int16_t)(gyroYRaw - Balance_GyroY_OffsetRaw);
-  Balance_GyroY_ErrorRaw = gyroYError;
-  gyroYDps = ((float_t)gyroYError) / MPU6050_GYRO_LSB_PER_DPS;
-  Balance_GyroY_Dps = gyroYDps;
-
-  if (0U == Balance_FilterInitialized)
+  else if (0U == keyPressed)
   {
-    angleYDeg = accelAngleYDeg;
-    Balance_FilterInitialized = 1U;
-  }
-  else
-  {
-    angleYDeg = (BALANCE_FILTER_ALPHA * (Balance_AngleY_Deg + (gyroYDps * BALANCE_TASK_PERIOD_SEC))) +
-                ((1.0f - BALANCE_FILTER_ALPHA) * accelAngleYDeg);
+    BalanceKeyPressed = 0U;
   }
 
-  Balance_AngleY_Deg = angleYDeg;
-  angleErrorDeg = angleYDeg - Balance_AngleY_ZeroDeg;
-  Balance_AngleY_ErrorDeg = angleErrorDeg;
-
-  if (0U == Balance_ControlEnabled)
+  if (0U == BalanceControlEnabled)
   {
     return;
   }
 
-  if ((angleErrorDeg > Balance_FallAngleDeg) ||
-      (angleErrorDeg < -Balance_FallAngleDeg))
+  if ((0U == MPU6050_GyroDataReady) || (0U == MPU6050_GyroCalibrationDone))
   {
-    Balance_ResetTorqueOutput();
+    BalanceTargetCurrentA = 0.0f;
     return;
   }
 
-  if ((angleErrorDeg < Balance_AngleDeadbandDeg) &&
-      (angleErrorDeg > -Balance_AngleDeadbandDeg))
+  if ((MPU6050_AngleX_Deg - BALANCE_ANGLE_ZERO_DEG) > BALANCE_FALL_ANGLE_DEG ||
+      (MPU6050_AngleX_Deg - BALANCE_ANGLE_ZERO_DEG) < -BALANCE_FALL_ANGLE_DEG)
   {
-    angleErrorDeg = 0.0f;
-  }
-
-  outputTorqueA = ((angleErrorDeg * Balance_AngleKpTorqueAPerDeg) +
-                   (gyroYDps * Balance_GyroKdTorqueAPerDps)) *
-                  ((float_t)Balance_GyroY_Direction);
-  outputTorqueA = Balance_ApplyTorqueSlewA(outputTorqueA);
-  Balance_OutputTorqueA = outputTorqueA;
-  Balance_CommandTorqueA(outputTorqueA);
-}
-
-static void Balance_ServiceStartRequest(void)
-{
-  MCI_State_t motor1State;
-  MCI_State_t motor2State;
-
-  if (0U == Balance_StartRequested)
-  {
+    BalanceControlEnabled = 0U;
+    BalanceTargetCurrentA = 0.0f;
+    BalanceTargetAngleDeg = 0.0f;
+    BalanceTurnCurrentA = 0.0f;
+    BalanceControl_ApplyCurrent(0.0f);
+    (void)MC_StopMotor1();
+    (void)MC_StopMotor2();
+    BalanceMotorStartRequested = 0U;
     return;
   }
 
-  motor1State = MC_GetSTMStateMotor1();
-  motor2State = MC_GetSTMStateMotor2();
-
-  if (FAULT_OVER == motor1State)
+  if (0U == BalanceMotorStartRequested)
   {
-    (void)MC_AcknowledgeFaultMotor1();
-  }
-
-  if (FAULT_OVER == motor2State)
-  {
-    (void)MC_AcknowledgeFaultMotor2();
-  }
-
-  motor1State = MC_GetSTMStateMotor1();
-  motor2State = MC_GetSTMStateMotor2();
-
-  if (IDLE == motor1State)
-  {
-    qd_f_t zeroCurrentRef = {0.0f, 0.0f};
-
-    MC_SetCurrentReferenceMotor1_F(zeroCurrentRef);
+    BalanceControl_ApplyCurrent(0.0f);
     (void)MC_StartMotor1();
-  }
-
-  if (IDLE == motor2State)
-  {
-    qd_f_t zeroCurrentRef = {0.0f, 0.0f};
-
-    MC_SetCurrentReferenceMotor2_F(zeroCurrentRef);
     (void)MC_StartMotor2();
+    BalanceMotorStartRequested = 1U;
   }
 
-  motor1State = MC_GetSTMStateMotor1();
-  motor2State = MC_GetSTMStateMotor2();
-
-  if ((RUN == motor1State) && (RUN == motor2State))
+  targetCurrentA = (BALANCE_KP_A_PER_DEG *
+                    (MPU6050_AngleX_Deg - BALANCE_ANGLE_ZERO_DEG - BalanceTargetAngleDeg)) +
+                   (BALANCE_KD_A_PER_DPS * MPU6050_GyroX_Dps);
+  if (targetCurrentA > BALANCE_MAX_CURRENT_A)
   {
-    Balance_StartRequested = 0U;
-    Balance_ControlEnabled = 1U;
-    Balance_ResetTorqueOutput();
+    targetCurrentA = BALANCE_MAX_CURRENT_A;
   }
-}
-
-static void Balance_StartControl(void)
-{
-  Balance_ControlEnabled = 0U;
-  Balance_StartRequested = 1U;
-  Balance_ServiceStartRequest();
-}
-
-static void Balance_StopControl(void)
-{
-  Balance_ControlEnabled = 0U;
-  Balance_StartRequested = 0U;
-  Balance_ResetTorqueOutput();
-
-  (void)MC_StopMotor1();
-  (void)MC_StopMotor2();
-}
-
-static void KEY1_Task10ms(void)
-{
-  static uint8_t lastRawPressed = 0U;
-  static uint8_t stablePressed = 0U;
-  static uint8_t debounceCount = 0U;
-
-  uint8_t rawPressed;
-
-  rawPressed = (HAL_GPIO_ReadPin(KEY1_GPIO_Port, KEY1_Pin) == KEY1_PRESSED_LEVEL) ? 1U : 0U;
-
-  if (rawPressed == lastRawPressed)
+  else if (targetCurrentA < -BALANCE_MAX_CURRENT_A)
   {
-    if (debounceCount < KEY1_DEBOUNCE_COUNT)
-    {
-      debounceCount++;
-    }
+    targetCurrentA = -BALANCE_MAX_CURRENT_A;
   }
-  else
+  else if ((targetCurrentA > 0.0f) && (targetCurrentA < BALANCE_MIN_CURRENT_A))
   {
-    debounceCount = 0U;
-    lastRawPressed = rawPressed;
+    targetCurrentA = BALANCE_MIN_CURRENT_A;
   }
-
-  if ((debounceCount >= KEY1_DEBOUNCE_COUNT) && (stablePressed != rawPressed))
+  else if ((targetCurrentA < 0.0f) && (targetCurrentA > -BALANCE_MIN_CURRENT_A))
   {
-    stablePressed = rawPressed;
-
-    if (0U != stablePressed)
-    {
-      if ((0U == Balance_ControlEnabled) && (0U == Balance_StartRequested))
-      {
-        Balance_StartControl();
-      }
-      else
-      {
-        Balance_StopControl();
-      }
-
-    }
+    targetCurrentA = -BALANCE_MIN_CURRENT_A;
   }
+
+  BalanceTargetCurrentA = targetCurrentA;
+  BalanceControl_ApplyCurrent(targetCurrentA);
 }
 
 static HAL_StatusTypeDef BT_UART1_StartReceive(void)
@@ -1407,6 +1376,7 @@ void HAL_I2C_MemRxCpltCallback(I2C_HandleTypeDef *hi2c)
   MPU6050_LastStatus = HAL_OK;
   MPU6050_LastErrorCode = hi2c->ErrorCode;
   MPU6050_DmaRxComplete = 1U;
+  MPU6050_NotifyTaskFromISR();
 }
 
 void HAL_I2C_MemTxCpltCallback(I2C_HandleTypeDef *hi2c)
@@ -1419,6 +1389,7 @@ void HAL_I2C_MemTxCpltCallback(I2C_HandleTypeDef *hi2c)
   MPU6050_LastStatus = HAL_OK;
   MPU6050_LastErrorCode = hi2c->ErrorCode;
   MPU6050_DmaTxComplete = 1U;
+  MPU6050_NotifyTaskFromISR();
 }
 
 void HAL_I2C_ErrorCallback(I2C_HandleTypeDef *hi2c)
@@ -1431,6 +1402,33 @@ void HAL_I2C_ErrorCallback(I2C_HandleTypeDef *hi2c)
   MPU6050_LastStatus = HAL_ERROR;
   MPU6050_LastErrorCode = hi2c->ErrorCode;
   MPU6050_DmaError = 1U;
+  MPU6050_NotifyTaskFromISR();
+}
+
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
+{
+  if (GPIO_Pin != I2C_INT_Pin)
+  {
+    return;
+  }
+
+  if (0U != MPU6050_InitDone)
+  {
+    MPU6050_DataReadyPending = 1U;
+    MPU6050_NotifyTaskFromISR();
+  }
+}
+
+static void MPU6050_NotifyTaskFromISR(void)
+{
+  BaseType_t higherPriorityTaskWoken = pdFALSE;
+
+  if (NULL != TASK_1MSHandle)
+  {
+    vTaskNotifyGiveFromISR((TaskHandle_t)TASK_1MSHandle,
+                           &higherPriorityTaskWoken);
+    portYIELD_FROM_ISR(higherPriorityTaskWoken);
+  }
 }
 
 /* USER CODE END Application */

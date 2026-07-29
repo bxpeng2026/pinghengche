@@ -54,11 +54,11 @@
 #define ISR_FREQUENCY_HZ                    (PWM_FREQUENCY/REGULATION_EXECUTION_RATE) /*!< @brief FOC execution rate in Hz */
 
 /* Gains values for torque and flux control loops */
-#define PID_TORQUE_KP_DEFAULT               1024
-#define PID_TORQUE_KI_DEFAULT               8
+#define PID_TORQUE_KP_DEFAULT               5120
+#define PID_TORQUE_KI_DEFAULT               50
 #define PID_TORQUE_KD_DEFAULT               100
-#define PID_FLUX_KP_DEFAULT                 1024
-#define PID_FLUX_KI_DEFAULT                 8
+#define PID_FLUX_KP_DEFAULT                 5120
+#define PID_FLUX_KI_DEFAULT                 50
 #define PID_FLUX_KD_DEFAULT                 100
 
 /* Torque/Flux control loop gains dividers*/
@@ -169,11 +169,11 @@
 #define REGULATION_EXECUTION_RATE2          1 /*!< FOC execution rate in number of PWM cycles */
 
 /* Gains values for torque and flux control loops */
-#define PID_TORQUE_KP_DEFAULT2              1024
-#define PID_TORQUE_KI_DEFAULT2              8
+#define PID_TORQUE_KP_DEFAULT2              5120
+#define PID_TORQUE_KI_DEFAULT2              50
 #define PID_TORQUE_KD_DEFAULT2              100
-#define PID_FLUX_KP_DEFAULT2                1024
-#define PID_FLUX_KI_DEFAULT2                8
+#define PID_FLUX_KP_DEFAULT2                5120
+#define PID_FLUX_KI_DEFAULT2                50
 #define PID_FLUX_KD_DEFAULT2                100
 
 /* Torque/Flux control loop gains dividers*/

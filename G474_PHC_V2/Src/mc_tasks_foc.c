@@ -79,6 +79,8 @@
 
 /* USER CODE BEGIN Private define */
 /* Private define ------------------------------------------------------------*/
+#define CURRENT_SAMPLING_LPF_SHIFT          (2U)
+#define CURRENT_SAMPLING_LPF_DIVISOR        (1L << CURRENT_SAMPLING_LPF_SHIFT)
 
 /* USER CODE END Private define */
 
@@ -91,6 +93,9 @@ static volatile uint16_t hBootCapDelayCounterM2 = ((uint16_t)0);
 static volatile uint16_t hStopPermanencyCounterM2 = ((uint16_t)0);
 
 /* USER CODE BEGIN Private Variables */
+static int16_t hPhaseCurrentLpfA[NBR_OF_MOTORS] = {0};
+static int16_t hPhaseCurrentLpfB[NBR_OF_MOTORS] = {0};
+static bool bPhaseCurrentLpfInitialized[NBR_OF_MOTORS] = {false};
 
 /* USER CODE END Private Variables */
 
@@ -108,6 +113,38 @@ static uint16_t FOC_CurrControllerM2(void);
 void TSK_SafetyTask_PWMOFF(uint8_t motor);
 
 /* USER CODE BEGIN Private Functions */
+static void FOC_FilterPhaseCurrents(uint8_t motor, ab_t *pIab, bool pwmEnabled)
+{
+  int32_t filteredCurrent;
+
+  if (pwmEnabled == false)
+  {
+    hPhaseCurrentLpfA[motor] = pIab->a;
+    hPhaseCurrentLpfB[motor] = pIab->b;
+    bPhaseCurrentLpfInitialized[motor] = false;
+  }
+  else if (bPhaseCurrentLpfInitialized[motor] == false)
+  {
+    hPhaseCurrentLpfA[motor] = pIab->a;
+    hPhaseCurrentLpfB[motor] = pIab->b;
+    bPhaseCurrentLpfInitialized[motor] = true;
+  }
+  else
+  {
+    filteredCurrent = (int32_t)hPhaseCurrentLpfA[motor] +
+                      (((int32_t)pIab->a - (int32_t)hPhaseCurrentLpfA[motor])
+                       / CURRENT_SAMPLING_LPF_DIVISOR);
+    hPhaseCurrentLpfA[motor] = (int16_t)filteredCurrent;
+
+    filteredCurrent = (int32_t)hPhaseCurrentLpfB[motor] +
+                      (((int32_t)pIab->b - (int32_t)hPhaseCurrentLpfB[motor])
+                       / CURRENT_SAMPLING_LPF_DIVISOR);
+    hPhaseCurrentLpfB[motor] = (int16_t)filteredCurrent;
+  }
+
+  pIab->a = hPhaseCurrentLpfA[motor];
+  pIab->b = hPhaseCurrentLpfB[motor];
+}
 
 /* USER CODE END Private Functions */
 /**
@@ -993,16 +1030,19 @@ inline uint16_t FOC_CurrControllerM1(void)
   alphabeta_t Ialphabeta, Valphabeta;
   int16_t hElAngle;
   uint16_t hCodeError = MC_NO_FAULTS;
+  bool pwmEnabled;
   SpeednPosFdbk_Handle_t *speedHandle;
   speedHandle = STC_GetSpeedSensor(pSTC[M1]);
   hElAngle = SPD_GetElAngle(speedHandle);
+  pwmEnabled = PWMC_GetPWMState(pwmcHandle[M1]);
   PWMC_GetPhaseCurrents(pwmcHandle[M1], &Iab);
   /* As the Gain is negative, we invert the current read */
   Iab.a = -Iab.a;
   Iab.b = -Iab.b;
+  FOC_FilterPhaseCurrents(M1, &Iab, pwmEnabled);
   Ialphabeta = MCM_Clarke(Iab);
   Iqd = MCM_Park(Ialphabeta, hElAngle);
-  if (PWMC_GetPWMState(pwmcHandle[M1]) == true)
+  if (pwmEnabled == true)
   {
     Vqd.q = PI_Controller(pPIDIq[M1], (int32_t)(FOCVars[M1].Iqdref.q) - Iqd.q);
     Vqd.d = PI_Controller(pPIDId[M1], (int32_t)(FOCVars[M1].Iqdref.d) - Iqd.d);
@@ -1015,7 +1055,7 @@ inline uint16_t FOC_CurrControllerM1(void)
   Vqd = Circle_Limitation(&CircleLimitationM1, Vqd);
   Valphabeta = MCM_Rev_Park(Vqd, hElAngle);
 
-  if (PWMC_GetPWMState(pwmcHandle[M1]) == true)
+  if (pwmEnabled == true)
   {
     hCodeError = PWMC_SetPhaseVoltage(pwmcHandle[M1], Valphabeta);
   }
@@ -1058,17 +1098,20 @@ inline uint16_t FOC_CurrControllerM2(void)
   qd_t Iqd, Vqd;
   int16_t hElAngle;
   uint16_t hCodeError = MC_NO_FAULTS;
+  bool pwmEnabled;
   SpeednPosFdbk_Handle_t *speedHandle;
 
   speedHandle = STC_GetSpeedSensor(pSTC[M2]);
   hElAngle = SPD_GetElAngle(speedHandle);
+  pwmEnabled = PWMC_GetPWMState(pwmcHandle[M2]);
   PWMC_GetPhaseCurrents(pwmcHandle[M2], &Iab);
   /* As the Gain is negative, we invert the current read */
   Iab.a = -Iab.a;
   Iab.b = -Iab.b;
+  FOC_FilterPhaseCurrents(M2, &Iab, pwmEnabled);
   Ialphabeta = MCM_Clarke(Iab);
   Iqd = MCM_Park(Ialphabeta, hElAngle);
-  if (PWMC_GetPWMState(pwmcHandle[M2]) == true)
+  if (pwmEnabled == true)
   {
     Vqd.q = PI_Controller(pPIDIq[M2], (int32_t)(FOCVars[M2].Iqdref.q) - Iqd.q);
     Vqd.d = PI_Controller(pPIDId[M2], (int32_t)(FOCVars[M2].Iqdref.d) - Iqd.d);
@@ -1082,7 +1125,7 @@ inline uint16_t FOC_CurrControllerM2(void)
   Vqd = Circle_Limitation(&CircleLimitationM2, Vqd);
   Valphabeta = MCM_Rev_Park(Vqd, hElAngle);
 
-  if (PWMC_GetPWMState(pwmcHandle[M2]) == true)
+  if (pwmEnabled == true)
   {
     hCodeError = PWMC_SetPhaseVoltage(pwmcHandle[M2], Valphabeta);
   }

@@ -158,92 +158,57 @@
         <Ww>
           <count>1</count>
           <WinNumber>1</WinNumber>
-          <ItemText>Balance_ControlEnabled</ItemText>
+          <ItemText>MPU6050_AccelX_Raw,0x0A</ItemText>
         </Ww>
         <Ww>
           <count>2</count>
           <WinNumber>1</WinNumber>
-          <ItemText>Balance_MaxTorqueA,0x0A</ItemText>
+          <ItemText>MPU6050_AccelY_Raw,0x0A</ItemText>
         </Ww>
         <Ww>
           <count>3</count>
           <WinNumber>1</WinNumber>
-          <ItemText>MPU6050_AccelX_Raw</ItemText>
+          <ItemText>MPU6050_AccelZ_Raw,0x0A</ItemText>
         </Ww>
         <Ww>
           <count>4</count>
           <WinNumber>1</WinNumber>
-          <ItemText>MPU6050_AccelY_Raw</ItemText>
+          <ItemText>MPU6050_GyroX_Raw,0x0A</ItemText>
         </Ww>
         <Ww>
           <count>5</count>
           <WinNumber>1</WinNumber>
-          <ItemText>MPU6050_AccelZ_Raw</ItemText>
+          <ItemText>MPU6050_GyroY_Raw,0x0A</ItemText>
         </Ww>
         <Ww>
           <count>6</count>
           <WinNumber>1</WinNumber>
-          <ItemText>MPU6050_GyroX_Raw</ItemText>
+          <ItemText>MPU6050_GyroZ_Raw,0x0A</ItemText>
         </Ww>
         <Ww>
           <count>7</count>
           <WinNumber>1</WinNumber>
-          <ItemText>MPU6050_GyroY_Raw</ItemText>
+          <ItemText>MPU6050_AngleX_Deg</ItemText>
         </Ww>
         <Ww>
           <count>8</count>
           <WinNumber>1</WinNumber>
-          <ItemText>MPU6050_GyroZ_Raw</ItemText>
+          <ItemText>MPU6050_AngleY_Deg</ItemText>
         </Ww>
         <Ww>
           <count>9</count>
           <WinNumber>1</WinNumber>
-          <ItemText>Balance_AccelAngleY_Deg</ItemText>
+          <ItemText>MPU6050_GyroX_Dps</ItemText>
         </Ww>
         <Ww>
           <count>10</count>
           <WinNumber>1</WinNumber>
-          <ItemText>Balance_AccelAngleZ_Deg</ItemText>
+          <ItemText>MPU6050_GyroY_Dps</ItemText>
         </Ww>
         <Ww>
           <count>11</count>
           <WinNumber>1</WinNumber>
-          <ItemText>Balance_AngleY_Deg</ItemText>
-        </Ww>
-        <Ww>
-          <count>12</count>
-          <WinNumber>1</WinNumber>
-          <ItemText>Balance_AccelAngleY_Deg </ItemText>
-        </Ww>
-        <Ww>
-          <count>13</count>
-          <WinNumber>1</WinNumber>
-          <ItemText>Balance_AngleY_ZeroDeg</ItemText>
-        </Ww>
-        <Ww>
-          <count>14</count>
-          <WinNumber>1</WinNumber>
-          <ItemText>Balance_GyroY_Dps</ItemText>
-        </Ww>
-        <Ww>
-          <count>15</count>
-          <WinNumber>1</WinNumber>
-          <ItemText>Balance_GyroY_Calibrated </ItemText>
-        </Ww>
-        <Ww>
-          <count>16</count>
-          <WinNumber>1</WinNumber>
-          <ItemText>Balance_GyroY_Direction</ItemText>
-        </Ww>
-        <Ww>
-          <count>17</count>
-          <WinNumber>1</WinNumber>
-          <ItemText>Balance_MaxTorqueA</ItemText>
-        </Ww>
-        <Ww>
-          <count>18</count>
-          <WinNumber>1</WinNumber>
-          <ItemText>Balance_OutputTorqueA</ItemText>
+          <ItemText>BalanceTargetCurrentA,0x0A</ItemText>
         </Ww>
       </WatchWindow1>
       <Tracepoint>

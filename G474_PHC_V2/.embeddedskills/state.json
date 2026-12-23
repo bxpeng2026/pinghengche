@@ -1,0 +1,24 @@
+{
+  "last_build": {
+    "provider": "keil",
+    "action": "build",
+    "project": "MDK-ARM/G474_PHC_V2.uvprojx",
+    "target": "G474_PHC_V2",
+    "log_dir": ".embeddedskills/build",
+    "artifacts": {
+      "axf_file": "MDK-ARM/G474_PHC_V2/G474_PHC_V2.axf",
+      "hex_file": "MDK-ARM/G474_PHC_V2/G474_PHC_V2.hex",
+      "flash_file": "MDK-ARM/G474_PHC_V2/G474_PHC_V2.hex",
+      "debug_file": "MDK-ARM/G474_PHC_V2/G474_PHC_V2.axf",
+      "output_dir": "MDK-ARM/G474_PHC_V2",
+      "log_file": ".embeddedskills/build/G474_PHC_V2-G474_PHC_V2-build.log"
+    },
+    "axf_file": "MDK-ARM/G474_PHC_V2/G474_PHC_V2.axf",
+    "hex_file": "MDK-ARM/G474_PHC_V2/G474_PHC_V2.hex",
+    "flash_file": "MDK-ARM/G474_PHC_V2/G474_PHC_V2.hex",
+    "debug_file": "MDK-ARM/G474_PHC_V2/G474_PHC_V2.axf",
+    "output_dir": "MDK-ARM/G474_PHC_V2",
+    "log_file": ".embeddedskills/build/G474_PHC_V2-G474_PHC_V2-build.log",
+    "timestamp": "2026-08-30T15:57:32+08:00"
+  }
+}

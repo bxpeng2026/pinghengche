@@ -94,12 +94,13 @@ typedef enum
 #define BALANCE_MOTOR1_DIRECTION        -1.0f
 #define BALANCE_MOTOR2_DIRECTION        1.0f
 #define BALANCE_COMMAND_TILT_DEG         3.0f
-#define BALANCE_SPEED_TARGET_RPM          300.0f
+#define BALANCE_SPEED_TARGET_RPM          100.0f
 #define BALANCE_SPEED_PI_KP_DEG_PER_RPM   0.004f
 #define BALANCE_SPEED_PI_KI_DEG_PER_RPM_S 0.008f
 #define BALANCE_SPEED_PI_PERIOD_S         0.010f
 #define BALANCE_SPEED_PI_MAX_TILT_DEG     6.0f
 #define BALANCE_TURN_CURRENT_A             0.1f
+#define BALANCE_TURN_DURATION_10MS         50U
 
 #define BT_UART1_DMA_RX_SIZE          64U
 #define BT_UART1_RX_STRING_SIZE       64U
@@ -144,7 +145,7 @@ volatile uint8_t BalanceControlEnabled = 0U;                    /* KEY1 控制�
 volatile float BalanceTargetCurrentA = 0.0f;                    /* 直立环输出的目标 Iq，单位：安培 */
 volatile float BalanceTargetAngleDeg = 0.0f;                    /* 速度命令输出的目标倾角，单位：度 */
 volatile float BalanceTargetSpeedRpm = 0.0f;                    /* 蓝牙命令设定的目标车速，单位：rpm */
-volatile float BalanceTurnCurrentA = 0.0f;                      /* 差动转向叠加 Iq，单位：安培 */
+volatile float BalanceTurnCurrentA = 0.0f;                      /* 开环转向叠加 Iq，单位：安培 */
 
 char BT_UART1_RxString[BT_UART1_RX_STRING_SIZE];                /* 蓝牙串口接收完成的一行文本 */
 volatile uint8_t BT_UART1_RxStringReady = 0;                    /* 蓝牙串口文本接收完成标志 */
@@ -176,6 +177,7 @@ static uint8_t BalanceKeyPressed = 0U;                          /* KEY1 按下�
 static uint8_t BalanceKeyDebounceMs = 0U;                       /* KEY1 按键消抖计数，单位：毫秒 */
 static uint8_t BalanceMotorStartRequested = 0U;                 /* 两台电机的直立控制启动请求标志 */
 static float BalanceSpeedPiIntegralDeg = 0.0f;                  /* 速度 PI 的积分输出，单位：度 */
+static uint16_t BalanceTurnRemaining10Ms = 0U;                  /* 转向剩余时间，单位：10 毫秒 */
 static uint8_t BT_UART1_DmaRxBuffer[BT_UART1_DMA_RX_SIZE];      /* 蓝牙串口 DMA 接收缓冲区 */
 static char BT_UART1_RxBuildBuffer[BT_UART1_RX_STRING_SIZE];    /* 蓝牙串口当前正在拼接的文本 */
 static uint16_t BT_UART1_RxBuildLength = 0;                     /* 当前正在拼接的文本长度 */
@@ -352,6 +354,18 @@ void TASK_10MS_FUN(void const * argument)
   /* Infinite loop */
   for(;;)
   {
+    if (BalanceTurnRemaining10Ms > 0U)
+    {
+      BalanceTurnRemaining10Ms--;
+      if (0U == BalanceTurnRemaining10Ms)
+      {
+        BalanceTargetSpeedRpm = 0.0f;
+        BalanceTargetAngleDeg = 0.0f;
+        BalanceSpeedPiIntegralDeg = 0.0f;
+        BalanceTurnCurrentA = 0.0f;
+      }
+    }
+
     if (0U != BT_UART1_RxStringReady)
     {
       taskENTER_CRITICAL();
@@ -373,14 +387,17 @@ void TASK_10MS_FUN(void const * argument)
         BalanceTargetAngleDeg = 0.0f;
         BalanceSpeedPiIntegralDeg = 0.0f;
         BalanceTurnCurrentA = 0.0f;
+        BalanceTurnRemaining10Ms = 0U;
       }
       else if (0 == strcmp(command, "left"))
       {
         BalanceTurnCurrentA = BALANCE_TURN_CURRENT_A;
+        BalanceTurnRemaining10Ms = BALANCE_TURN_DURATION_10MS;
       }
       else if (0 == strcmp(command, "right"))
       {
         BalanceTurnCurrentA = -BALANCE_TURN_CURRENT_A;
+        BalanceTurnRemaining10Ms = BALANCE_TURN_DURATION_10MS;
       }
     }
 
@@ -1190,8 +1207,8 @@ static void BalanceControl_Update1ms(void)
     return;
   }
 
-  if ((MPU6050_AngleX_Deg - BALANCE_ANGLE_ZERO_DEG) > BALANCE_FALL_ANGLE_DEG ||
-      (MPU6050_AngleX_Deg - BALANCE_ANGLE_ZERO_DEG) < -BALANCE_FALL_ANGLE_DEG)
+      if ((MPU6050_AngleX_Deg - BALANCE_ANGLE_ZERO_DEG) > BALANCE_FALL_ANGLE_DEG ||
+        (MPU6050_AngleX_Deg - BALANCE_ANGLE_ZERO_DEG) < -BALANCE_FALL_ANGLE_DEG)
   {
     BalanceControlEnabled = 0U;
     BalanceTargetCurrentA = 0.0f;
